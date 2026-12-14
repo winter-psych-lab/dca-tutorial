@@ -11,7 +11,8 @@
    IDEA: a worksheet where the decision threshold is a ruler you slide across the risk axis.
    PICTURE: decision curves stacked on risk distributions, one shared x-axis, draggable threshold.
    COLOUR and TYPE: white, the app's light blue as header field, red threshold, red = event / blue = no event; Work Sans.
-   LAYOUT: phone = tabs, one column, fixed control bar per part; desktop = sticky figure left, controls and numbers right. */
+   LAYOUT: phone = tabs, one column, fixed control bar per part; desktop = sticky figure left, controls and numbers right;
+   wide screens (>=1280px) = three columns: figure | settings and numbers | classification and model details. */
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0e1419);--field:light-dark(#9CC6DB,#173543);--ink:light-dark(#12202a,#e6eef3);
 --mute:light-dark(#566670,#9fb0bb);--line:light-dark(#e2e8ed,#25323c);--card:light-dark(#f3f7f9,#141d24);
@@ -27,14 +28,14 @@ header h1{padding-right:56px}
 .themebtn{position:absolute;top:clamp(14px,3vw,36px);right:max(5vw,16px);width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgb(0 0 0/.12)}
 .themebtn svg{width:22px;height:22px}
 header h1{margin:0 0 6px;font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:700;text-wrap:balance}
-header p{margin:0;max-width:66ch}
+header p{margin:0}
 .by{font-size:13px;margin-top:8px!important;opacity:.8}
 nav{display:flex;gap:4px;overflow-x:auto;margin-top:18px;scrollbar-width:none}
 nav a{flex:none;padding:10px 16px;min-height:44px;border-radius:10px 10px 0 0;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
 nav a[aria-current=page]{background:var(--bg);font-weight:600}
 nav a:focus-visible{outline:3px solid var(--model);outline-offset:-3px}
 .layout{display:grid;gap:18px;padding:18px max(5vw,16px) 28px;max-width:1240px;margin:0 auto}
-.intro{margin:0;max-width:75ch;color:var(--mute);font-size:15px}
+.intro{margin:0;color:var(--mute);font-size:15px}
 .card{background:var(--card);border-radius:14px;padding:16px}
 h2{font-size:19px;margin:0 0 10px;font-weight:600}
 h3{font-size:17px;margin:0 0 6px;font-weight:600}
@@ -60,6 +61,41 @@ h3{font-size:17px;margin:0 0 6px;font-weight:600}
 .sw input:checked{background:var(--model)}.sw input:checked::after{left:21px}
 input:focus-visible,button:focus-visible{outline:3px solid var(--model);outline-offset:2px}
 .hide{display:none!important}
+.nbres{margin:14px 0 0;padding:12px;border-radius:10px;background:var(--goodbg);color:var(--good);text-align:center;display:grid;gap:2px}
+.nbres span:first-child{font-size:12px;text-transform:uppercase;letter-spacing:.04em;opacity:.85}
+.nbres strong{font-size:clamp(30px,5vw,40px);line-height:1.1;font-variant-numeric:tabular-nums}
+.nbres span:last-child{font-size:14px}
+.rcell{display:grid;grid-template-columns:auto minmax(0,1fr) 5.6em;align-items:center;gap:14px;min-height:44px}.rcell .sw{margin:0}
+.rcell output{font-variant-numeric:tabular-nums;font-size:14px;text-align:right}
+.dual{position:relative;height:32px}
+.dtrack{position:absolute;left:8px;right:8px;top:12px;height:8px;border-radius:4px;background:light-dark(#efefef,#3b3b3b);box-shadow:inset 0 0 0 1px light-dark(#b2b2b2,#6b6b6b)}
+.dfill{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--thr)}
+.dual input{position:absolute;inset:0;width:100%;height:32px;margin:0;background:none;-webkit-appearance:none;appearance:none;pointer-events:none}
+.dual input::-webkit-slider-runnable-track{height:32px;background:none}
+.dual input::-moz-range-track{background:none}
+.dual input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:16px;height:16px;margin-top:8px;border-radius:50%;background:var(--thr);border:0;cursor:grab}
+.dual input::-moz-range-thumb{pointer-events:auto;width:16px;height:16px;border-radius:50%;background:var(--thr);border:0;cursor:grab}
+.dual input:focus-visible::-webkit-slider-thumb{outline:2px solid var(--ink);outline-offset:2px}
+.dual input:focus-visible::-moz-range-thumb{outline:2px solid var(--ink);outline-offset:2px}
+.rcell.off .dual,.rcell.off output,.rcell.off .dual input{visibility:hidden}
+.hcell{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:14px}.hcell .sw{margin:0}
+.row.nolab{grid-template-columns:minmax(0,1fr) 3.4em}
+.hcell.off .row{visibility:hidden}
+.colstack{display:flex;flex-direction:column;gap:18px}
+.plist{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
+.sub{margin:-4px 0 10px;font-size:14px;color:var(--mute)}
+.qi{font:inherit;font-size:12px;font-weight:700;width:22px;height:22px;margin-left:6px;padding:0;border-radius:50%;border:1.5px solid var(--mute);background:transparent;color:var(--mute);cursor:pointer;vertical-align:1px;position:relative}
+.qi::after{content:"";position:absolute;inset:-11px}
+.qi[aria-expanded=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.note.ins,.res{position:relative;padding-left:44px}
+.verdict.res{padding-left:44px}
+.resrow{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:stretch}
+.resrow>*{margin:0}.s2>.res{margin:0}
+.resrow .note.ins{padding-top:14px;padding-bottom:14px}.res p{margin:0}.res .rv{margin-top:6px;color:inherit;font-weight:400}.res b,.res .rv b{color:inherit}.res .rv.hide{display:none}
+.res::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 20h16M7 16v-5M12 16V6M17 16v-8'/%3E%3C/svg%3E")!important;mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 20h16M7 16v-5M12 16V6M17 16v-8'/%3E%3C/svg%3E")!important}
+.note.ins::before,.res::before{content:"";position:absolute;left:12px;top:10px;width:22px;height:22px;background:currentColor;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V16h5v-.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z'/%3E%3C/svg%3E") center/contain no-repeat}
 .nb{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .nb strong{font-size:clamp(38px,8vw,52px);line-height:1;font-variant-numeric:tabular-nums;color:var(--model)}
 .nb span{color:var(--mute);font-size:14px}
@@ -67,6 +103,13 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--model);outline-
 .verdict{font-weight:500}
 .v-good{background:var(--goodbg);color:var(--good)}.v-warn{background:var(--warnbg);color:var(--warn)}.v-bad{background:var(--badbg);color:var(--bad)}
 .note{background:var(--infobg)}.note.ins{background:var(--goodbg)}
+.note.info{position:relative;padding-left:44px;background:light-dark(#dcebf7,#14304a);color:light-dark(#174a73,#a9d1f5)}
+.note.info::before{content:"";position:absolute;left:12px;top:10px;width:22px;height:22px;background:currentColor;
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 11v6M12 7.5v.01'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 11v6M12 7.5v.01'/%3E%3C/svg%3E") center/contain no-repeat}
+/* settings sit on the page, results sit in grey cards */
+.plain{background:transparent}
+.ctlbar.plain{border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;padding-left:0;padding-right:0}
 .ex{margin:12px 0 0;font-size:15px}
 .f{font-size:15px;line-height:2.1}
 .f+.f{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
@@ -80,10 +123,11 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--model);outline-
 .cm{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:13px}
 .cm .h{color:var(--mute);font-weight:600;align-self:end;text-align:center}
 .cm .rh{color:var(--mute);font-weight:600;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;align-self:center}
-.cell{background:var(--bg);border-radius:10px;padding:8px}
-.cell p{margin:0 0 6px;font-weight:600;white-space:nowrap}
-.dots{display:flex;flex-wrap:wrap;gap:3px}
-.dots i{width:9px;height:9px;border-radius:50%;flex:none}
+.cm{font-size:14px;gap:8px}
+.cell{background:var(--bg);border-radius:10px;padding:12px}
+.cell p{margin:0 0 8px;font-weight:600;line-height:1.3}.cell p span{font-weight:500;color:var(--mute);white-space:nowrap}
+.dots{display:flex;flex-wrap:wrap;gap:4px}
+.dots i{width:13px;height:13px;border-radius:50%;flex:none}
 .d-tp{background:var(--ev)}.d-fn{border:2px dotted var(--ev)}.d-fp{border:2px dotted var(--no)}.d-tn{background:var(--no)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}
 .pills button{font:inherit;font-size:14px;min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
@@ -114,7 +158,7 @@ details p{margin:4px 0 10px 28px;font-size:15px}
 .eq li b{font-variant-numeric:tabular-nums}
 .src{color:var(--mute);font-size:13px;white-space:nowrap}
 ul.pl,ol.pl{margin:0;padding-left:20px;display:grid;gap:10px}ul.pl li,ol.pl li{padding-left:2px}
-.side2{display:grid;gap:18px}
+.side2,.s2,.s3{display:grid;gap:18px}
 a.inl{color:var(--model)}
 footer{padding:0 max(5vw,16px) 28px;max-width:1240px;margin:0 auto;font-size:13px;color:var(--mute)}
 footer p{margin:4px 0}footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
@@ -123,6 +167,8 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
  .controls{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);
   padding:6px max(5vw,16px) calc(8px + env(safe-area-inset-bottom));border-radius:0;box-shadow:0 -6px 18px rgb(0 0 0/.08)}
  .controls h2{display:none}
+ .ctlbar .cap{display:none!important}
+ .ctlbar.plain{padding-left:16px;padding-right:16px;row-gap:0}
  header h1{font-size:28px}header p{font-size:15px}
  nav{gap:0}nav a{padding:10px 9px;font-size:14px}nav .n{display:none}
  .dcaf{height:250px}
@@ -130,8 +176,31 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
 @media(min-width:960px){
  .layout{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
  .full{grid-column:1/-1}
- .sticky{position:sticky;top:16px}
  .side{display:grid;gap:18px}
+}
+@media(min-width:960px){
+ .ctlbar{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));column-gap:32px;padding:10px 20px}
+ .ctlbar .cap{grid-column:1/-1;margin:0 0 4px}
+}
+@media(min-width:1280px){
+ .layout,footer{max-width:1760px}
+ .layout{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,.9fr)}
+ .side{display:contents}
+ .sticky{grid-column:1}.s2{grid-column:2}.s3{grid-column:3}
+ #v-threshold .rangebar{grid-column:3;grid-template-columns:minmax(0,1fr)}
+ #v-discrimination .sq{max-width:360px}
+ #v-discrimination .sticky{align-self:stretch}#v-discrimination .sticky>.cap{margin-top:auto}#v-discrimination .sticky{display:flex;flex-direction:column}
+ #v-single{grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr) minmax(0,1fr)}
+ .s2,.s3{display:flex;flex-direction:column;gap:18px;align-self:stretch}
+ #v-discrimination .s2>.card:last-child{flex:1 1 auto;display:flex;flex-direction:column}
+ #v-single .s2>.card .f{padding:10px 0}
+ #v-single .s2>.card{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between}
+ #v-single .side{display:grid;grid-column:2/4;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);gap:18px;align-self:start}
+ #v-single .s2,#v-single .s3{grid-column:auto}
+ #v-single .s3>.card{flex:1 1 auto;display:flex;flex-direction:column}#v-single .s3>.card .cm{flex:1;grid-template-rows:auto 1fr 1fr}
+ #v-single .s2>.res,#v-single .s2>.note{margin:0}
+ #v-single .s3>.card .cm{margin:10px 0}
+ #v-single .cell{padding:16px}#v-single .dots{gap:6px}
 }
 @media(prefers-reduced-motion:reduce){.sw input::after{transition:none}}
 </style>
@@ -140,7 +209,7 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
 <header>
  <button class="themebtn" id="themebtn" type="button" aria-label="Switch to dark mode"></button>
  <h1>Decision Curve Analysis Tutorial</h1>
- <p>Net benefit weighs the true positives a model finds against the false positives it causes, at the exchange rate set by your decision threshold. Drag the red line, or use the sliders.</p>
+ <p>Decision Curve Analysis (DCA) is a method for estimating and evaluating a model's clinical utility by quantifying clinical consequences in terms of benefits and harms and thereby estimating the net benefit (NB) of a model. The evaluation of the potential clinical utility of a model is an essential addition to the evaluation of the model's statistical predictive performance, as the latter does not account for the clinical consequences and therefore is not sufficiently informative when deciding whether to use the respective model in clinical practice. Net benefit weighs the true positives a model finds against the false positives it causes, at the exchange rate set by your decision threshold. The decision threshold is highly dependent on the clinical context and the respective weight you assign to the treatment of a false positive.</p>
  <p class="by">Sarah E.-M. Wellms &amp; Nils R. Winter</p>
  <nav aria-label="Parts"><a href="#threshold"><span class="n">1 · </span>Threshold</a><a href="#single"><span class="n">2 · </span>Single<span class="n"> model</span></a><a href="#discrimination"><span class="n">3 · </span>Discrimination</a><a href="#calibration"><span class="n">4 · </span>Calibration</a></nav>
 </header>
@@ -174,6 +243,7 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
  </section>
  <div class="full rangebar">
   <section class="card controls" aria-label="Threshold range"><h2>Reasonable range</h2>
+   <p class="cap" style="margin:-6px 0 4px">Optional here: you can switch the range on and adjust it later in the settings bar of each part.</p>
    <div class="row"><label for="t_lo">From p<sub>t</sub></label><input class="thr" type="range" id="t_lo" min="0.01" max="0.98" step="0.01" value="0.05"><output id="t_vlo"></output></div>
    <div class="row"><label for="t_hi">To p<sub>t</sub></label><input class="thr" type="range" id="t_hi" min="0.02" max="0.99" step="0.01" value="0.20"><output id="t_vhi"></output></div>
   </section>
@@ -203,9 +273,21 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
 
 <!-- ========== PART 1 ========== -->
 <main class="layout view" id="v-single">
+ <section class="card controls ctlbar full plain" aria-label="Settings">
+  <div class="row"><label for="a_prev">Prevalence π</label><input type="range" id="a_prev" min="0.05" max="0.95" step="0.01" value="0.30"><output id="a_vprev"></output></div>
+  <div class="row"><label for="a_pt">Threshold p<sub>t</sub></label><input class="thr" type="range" id="a_pt" min="0.01" max="0.99" step="0.01" value="0.40"><output id="a_vpt"></output></div>
+  <div class="rcell"><label class="sw"><input type="checkbox" id="a_ron">Range</label>
+   <div class="dual" id="a_dual"><div class="dtrack"><div class="dfill" id="a_rfill"></div></div>
+    <input type="range" id="a_lo" min="0.01" max="0.99" step="0.01" value="0.05" aria-label="Reasonable range: from">
+    <input type="range" id="a_hi" min="0.01" max="0.99" step="0.01" value="0.20" aria-label="Reasonable range: to"></div>
+   <output id="a_vr"></output></div>
+  <div class="hcell off"><label class="sw"><input type="checkbox" id="a_hon">Test harm</label>
+   <div class="row nolab"><input type="range" id="a_h" min="0" max="0.1" step="0.005" value="0.02" disabled aria-label="Test harm"><output id="a_vh"></output></div></div>
+  <p class="cap hide" id="a_hcap">Test harm is the burden of collecting the model's data, in units of true positives. 0.02 means you would test at most 50 people to find one true positive, if the model were perfect <span class="src">(Vickers et al., 2019; Vickers &amp; Elkin, 2006)</span>.</p>
+ </section>
  <section class="card sticky" aria-label="Decision curve and risk distribution">
   <h2>Decision curve</h2>
-  <div class="legend"><span><i style="border-color:var(--model)"></i>Model (AUC 0.80)</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>Treat all</span><span><i style="border-color:var(--mute);border-top-width:1.5px"></i>Treat none</span><span><i class="band"></i>Reasonable range (set in Threshold)</span></div>
+  <div class="legend"><span><i style="border-color:var(--model)"></i>Model (AUC 0.80)</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>Treat all</span><span><i style="border-color:var(--mute);border-top-width:1.5px"></i>Treat none</span><span id="a_bandk"><i class="band"></i>Reasonable range</span></div>
   <p class="ylab">Net benefit</p>
   <div class="plots" data-view="a">
    <div class="fig dcaf"><svg id="a_dca" role="img" aria-label="Decision curve"></svg></div>
@@ -215,28 +297,25 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
   <p class="cap">Both panels share one axis: the threshold you set on the curve is the cut-off on predicted risk. Areas right of the line are the people treated: red = true positives, blue = false positives. Area size reflects group size.</p>
  </section>
  <div class="side">
-  <section class="card controls" aria-label="Settings"><h2>Settings</h2>
-   <div class="row"><label for="a_pt">Threshold p<sub>t</sub></label><input class="thr" type="range" id="a_pt" min="0.01" max="0.99" step="0.01" value="0.40"><output id="a_vpt"></output></div>
-   <div class="row"><label for="a_prev">Prevalence π</label><input type="range" id="a_prev" min="0.05" max="0.95" step="0.01" value="0.30"><output id="a_vprev"></output></div>
-  </section>
+  <div class="s2">
+  <p class="note info" id="a_ex"></p>
   <section class="card" aria-label="Net benefit"><h2>Net benefit at this threshold</h2>
-   <div class="nb"><strong id="a_nb"></strong><span id="a_nbper"></span></div>
-   <p class="verdict" id="a_verdict"></p>
-   <p class="rv" id="a_rv"></p>
-   <p class="ex" id="a_ex"></p>
-   <label class="sw"><input type="checkbox" id="a_hon">Include test harm</label>
-   <div class="row hide" id="a_hrow"><label for="a_h">Test harm</label><input type="range" id="a_h" min="0" max="0.1" step="0.005" value="0.02"><output id="a_vh"></output></div>
-   <p class="cap hide" id="a_hcap">Test harm is the burden of collecting the model's data, in units of true positives. 0.02 means you would test at most 50 people to find one true positive, if the model were perfect.</p>
+   <div class="f" id="a_f1"></div><div class="f" id="a_f2"></div>
+   <div class="nbres"><span>Net benefit result</span><strong id="a_nb"></strong><span id="a_nbper"></span></div>
   </section>
-  <section class="card" aria-label="Calculation"><h2>How it is calculated</h2><div class="f" id="a_f1"></div><div class="f" id="a_f2"></div></section>
-  <section class="card" aria-label="Classification"><h2>Who gets treated (per 1,000 people)</h2>
+  <div class="verdict res" id="a_res"><p id="a_verdict"></p><p class="rv" id="a_rv"></p></div>
+
+  </div>
+  <div class="s3">
+  <section class="card" aria-label="Confusion matrix"><h2>Who gets treated – Confusion Matrix</h2>
    <div class="meters">
     <div class="m"><span>Sensitivity</span><div class="bar"><div id="a_bs" style="background:var(--ev)"></div></div><b id="a_vs"></b></div>
     <div class="m"><span>Specificity</span><div class="bar"><div id="a_bsp" style="background:var(--no)"></div></div><b id="a_vsp"></b></div>
    </div>
    <div class="cm" id="a_cm"></div>
-   <p class="cap">One dot ≈ 10 people. Filled = classified correctly, dotted = classified wrongly.</p>
+   <p class="cap">Confusion Matrix as a function of prevalence and the decision threshold. One icon is approximately equivalent to 10 individuals (scaled to N=1000). Filled = classified correctly, dotted = classified wrongly.</p>
   </section>
+  </div>
  </div>
 </main>
 
@@ -244,15 +323,24 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
 <main class="layout view hide" id="v-discrimination">
  <div class="full">
   <h2>Model comparison: discrimination</h2>
-  <p class="intro">Discrimination (AUC) tells you how well a model ranks people with the event above people without it. That matters when a resource should go to those at highest risk, and DCA accounts for it. Across the scenarios below you will see that good discrimination is important, but not sufficient, for clinical utility.</p>
+  <p class="intro">Measures of discrimination such as the area under the curve (AUC) of the receiver operating characteristic (ROC) curve tell you how well your model ranks individuals with the event higher than individuals without the event. That is especially important when resources are limited and only those who could benefit most from them, such as high-risk individuals (vs. low-risk individuals), should be allocated the resource <span class="src">(Steyerberg et al., 2010)</span>. As this is a highly relevant quality in various clinical scenarios, a model's discrimination performance is taken into account in DCA <span class="src">(Vickers et al., 2019)</span>, as illustrated below. Furthermore, we demonstrate across our different scenarios that good discrimination is important, but not sufficient, for its clinical utility.</p>
   <div class="pills" id="b_pills" role="group" aria-label="Scenario" style="margin-top:14px">
    <button data-m="free">Free analysis</button><button data-m="1a">1a · Same AUC, different NB</button><button data-m="1b">1b · Higher AUC, lower NB</button><button data-m="2">2 · Test harm</button>
   </div>
   <p class="note" id="b_story"></p>
  </div>
+ <section class="card controls ctlbar full plain" aria-label="Settings">
+  <div class="row"><label for="b_prev">Prevalence π</label><input type="range" id="b_prev" min="0.05" max="0.95" step="0.01"><output id="b_vprev"></output></div>
+  <div class="row"><label for="b_pt">Threshold p<sub>t</sub></label><input class="thr" type="range" id="b_pt" min="0.01" max="0.99" step="0.01"><output id="b_vpt"></output></div>
+  <div class="rcell"><label class="sw"><input type="checkbox" id="b_ron">Range</label>
+   <div class="dual" id="b_dual"><div class="dtrack"><div class="dfill" id="b_rfill"></div></div>
+    <input type="range" id="b_lo" min="0.01" max="0.99" step="0.01" value="0.05" aria-label="Reasonable range: from">
+    <input type="range" id="b_hi" min="0.01" max="0.99" step="0.01" value="0.20" aria-label="Reasonable range: to"></div>
+   <output id="b_vr"></output></div>
+ </section>
  <section class="card sticky" aria-label="Decision curves of two models">
   <h2>Decision curves</h2>
-  <div class="legend"><span><i style="border-color:var(--m1)"></i>Model 1</span><span><i style="border-color:var(--m2)"></i>Model 2</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>Treat all</span><span><i style="border-color:var(--mute);border-top-width:1.5px"></i>Treat none</span><span><i class="band"></i><span id="b_bandl">Reasonable range</span></span></div>
+  <div class="legend"><span><i style="border-color:var(--m1)"></i>Model 1</span><span><i style="border-color:var(--m2)"></i>Model 2</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>Treat all</span><span><i style="border-color:var(--mute);border-top-width:1.5px"></i>Treat none</span><span id="b_bandk"><i class="band"></i><span id="b_bandl">Reasonable range</span></span></div>
   <p class="ylab">Net benefit</p>
   <div class="plots" data-view="b">
    <div class="fig dcaf"><svg id="b_dca" role="img" aria-label="Decision curves"></svg></div>
@@ -264,19 +352,23 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
   <p class="cap">Red = with event, blue = without event; dark areas right of the line are treated. Simulated sample of 5,000 people per model.</p>
  </section>
  <div class="side">
-  <section class="card controls" aria-label="Settings"><h2>Settings</h2>
-   <div class="row"><label for="b_pt">Threshold p<sub>t</sub></label><input class="thr" type="range" id="b_pt" min="0.01" max="0.99" step="0.01"><output id="b_vpt"></output></div>
-   <div class="row"><label for="b_prev">Prevalence π</label><input type="range" id="b_prev" min="0.05" max="0.95" step="0.01"><output id="b_vprev"></output></div>
-  </section>
-  <section class="card" aria-label="Net benefit at this threshold"><h2>Net benefit at p<sub>t</sub> = <span id="b_ptl"></span></h2><table class="nbt" id="b_tab"></table><p class="rv" id="b_rv"></p></section>
-  <section class="card" id="b_mod1"></section>
-  <section class="card" id="b_mod2"></section>
-  <p class="note hide" id="b_info"></p>
+  <div class="s2">
   <section class="card" aria-label="ROC curves"><h2>ROC curves</h2>
+   <div class="legend"><span><i style="border-color:var(--mute);border-top-style:dashed;border-top-width:1.5px"></i>Chance</span><span><i style="border-color:var(--m1)"></i>Model 1</span><span><i style="border-color:var(--m2)"></i>Model 2</span></div>
    <p class="ylab">True positive rate</p>
    <div class="fig sq"><svg id="b_roc" role="img" aria-label="ROC curves"></svg></div>
-   <p class="cap">AUC computed from the simulated sample.</p>
+   <p class="cap">The receiver operating characteristic (ROC) curve for both models compared to each other.</p>
   </section>
+  <section class="card" aria-label="Net benefit at this threshold"><h2>Net benefit at p<sub>t</sub> = <span id="b_ptl"></span></h2><table class="nbt" id="b_tab"></table>
+   <div class="verdict res" id="b_res"><p id="b_vt"></p><p class="rv" id="b_rv"></p></div></section>
+  </div>
+  <div class="s3">
+  <section class="card plain" id="b_mod1"></section>
+  <section class="card plain" id="b_mod2"></section>
+  <p class="note info hide" id="b_info"></p>
+  </div>
+ </div>
+ <div class="full resrow">
   <p class="note ins hide" id="b_ins"></p>
  </div>
 </main>
@@ -285,25 +377,41 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
 <main class="layout view hide" id="v-calibration">
  <div class="full">
   <h2>Model comparison: calibration</h2>
-  <p class="intro">Calibration tells you whether predicted risks match observed risks: of 100 people given a risk of x%, about x should have the event. This matters whenever you tell patients their risk, and DCA accounts for it. The three models below share the same data and the same ranking (AUC 0.80); they differ only in calibration. This shows one specific form of miscalibration; others exist (Van Calster &amp; Vickers, 2015).</p>
+  <p class="intro">Calibration measures tell you whether predicted risks match observed risks: of 100 people given a risk of x%, about x should have the event <span class="src">(Van Calster &amp; Vickers, 2015)</span>. This is particularly important whenever you inform patients about their prognosis <span class="src">(Steyerberg et al., 2010)</span>. As this, too, is a highly relevant quality of a model in different clinical scenarios, DCA takes a model's calibration into account as well <span class="src">(Vickers et al., 2019)</span>, as you can see below. The three models below share the same data and the same ranking (AUC 0.80); they differ only in their level of (mis)calibration. Note that this is just an example for a specific form of miscalibration and that there are other forms of miscalibration <span class="src">(Van Calster &amp; Vickers, 2015)</span> not considered here.</p>
  </div>
- <section class="card sticky" aria-label="Decision curves of three models">
+ <section class="card controls ctlbar full plain" aria-label="Settings">
+  <div class="row"><label for="c_prev">Prevalence π</label><input type="range" id="c_prev" min="0.05" max="0.95" step="0.01" value="0.33"><output id="c_vprev"></output></div>
+  <div class="row"><label for="c_pt">Threshold p<sub>t</sub></label><input class="thr" type="range" id="c_pt" min="0.01" max="0.99" step="0.01" value="0.33"><output id="c_vpt"></output></div>
+  <div class="rcell"><label class="sw"><input type="checkbox" id="c_ron">Range</label>
+   <div class="dual" id="c_dual"><div class="dtrack"><div class="dfill" id="c_rfill"></div></div>
+    <input type="range" id="c_lo" min="0.01" max="0.99" step="0.01" value="0.05" aria-label="Reasonable range: from">
+    <input type="range" id="c_hi" min="0.01" max="0.99" step="0.01" value="0.20" aria-label="Reasonable range: to"></div>
+   <output id="c_vr"></output></div>
+ </section>
+ <div class="sticky colstack">
+ <section class="card" aria-label="Decision curves of three models">
   <h2>Decision curves</h2>
-  <div class="legend"><span><i style="border-color:var(--c1)"></i>Model 1</span><span><i style="border-color:var(--c2)"></i>Model 2</span><span><i style="border-color:var(--c3)"></i>Model 3</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>Treat all</span></div>
+  <div class="legend"><span><i style="border-color:var(--c1)"></i>Model 1</span><span><i style="border-color:var(--c2)"></i>Model 2</span><span><i style="border-color:var(--c3)"></i>Model 3</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>Treat all</span><span id="c_bandk" class="hide"><i class="band"></i>Reasonable range</span></div>
   <p class="ylab">Net benefit</p>
   <div class="plots" data-view="c"><div class="fig dcaf"><svg id="c_dca" role="img" aria-label="Decision curves"></svg></div></div>
-  <h3 style="margin-top:18px">Calibration</h3>
-  <p class="ylab">Observed fraction with event</p>
-  <div class="fig sq"><svg id="c_cal" role="img" aria-label="Calibration curves"></svg></div>
-  <p class="cap">Ten equal-width bins of predicted risk; the dashed diagonal is perfect calibration.</p>
  </section>
+ <section class="card c-nb" aria-label="Net benefit at this threshold"><h2>Net benefit at p<sub>t</sub> = <span id="c_ptl"></span></h2><table class="nbt" id="c_tab"></table>
+  <div class="verdict res" id="c_res"><p id="c_vt"></p><p class="rv" id="c_rv"></p></div>
+ </section>
+ </div>
  <div class="side">
-  <section class="card controls" aria-label="Settings"><h2>Settings</h2>
-   <div class="row"><label for="c_pt">Threshold p<sub>t</sub></label><input class="thr" type="range" id="c_pt" min="0.01" max="0.99" step="0.01" value="0.33"><output id="c_vpt"></output></div>
-   <div class="row"><label for="c_prev">Prevalence π</label><input type="range" id="c_prev" min="0.05" max="0.95" step="0.01" value="0.33"><output id="c_vprev"></output></div>
+  <div class="s2">
+  <section class="card" aria-label="Calibration curves"><h2>Calibration</h2>
+   <p class="ylab">Observed fraction with event</p>
+   <div class="fig sq"><svg id="c_cal" role="img" aria-label="Calibration curves"></svg></div>
+   <p class="cap">Ten equal-width bins of predicted risk; the dashed diagonal is perfect calibration.</p>
   </section>
-  <section class="card" aria-label="Net benefit at this threshold"><h2>Net benefit at p<sub>t</sub> = <span id="c_ptl"></span></h2><table class="nbt" id="c_tab"></table></section>
-  <section class="card" id="c_mods"></section>
+  </div>
+  <div class="s3">
+  <section class="card plain" id="c_mods"></section>
+  </div>
+ </div>
+ <div class="full resrow">
   <p class="note ins">Miscalibration almost always lowers net benefit. How much depends on the kind and degree of miscalibration and on the threshold (Van Calster &amp; Vickers, 2015). At some thresholds a miscalibrated model even falls below treat all or treat none: using it would be <b>harmful</b>.</p>
  </div>
 </main>
@@ -432,73 +540,90 @@ function drawSq(s,curves,xl,pts){const W=s.clientWidth,Ht=s.clientHeight;if(!W)r
  ${ticksX(X,t+ih+18,W<520)}<text class="axl" x="${m.l+iw/2}" y="${Ht-2}" text-anchor="middle">${xl}</text>`}
 const fr=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
 function nbTable(el,rows){const best=Math.max(...rows.map(r=>r.v));
- el.innerHTML=rows.map(r=>`<tr class="${Math.abs(r.v-best)<1e-9?'best':''}"><td><span class="sw-dot" style="background:${r.c}"></span>${r.n}</td><td>${f3(r.v)}</td></tr>`).join('')}
+ el.innerHTML=rows.map(r=>`<tr class="${Math.abs(r.v-best)<1e-9?'best':''}"><td${/--(m|c)\d/.test(r.c)?` style="color:${r.c}"`:''}><span class="sw-dot" style="background:${r.c}"></span>${r.n}</td><td>${f3(r.v)}</td></tr>`).join('')}
+// two-handle range slider in a settings bar; get() -> [lo,hi] or null, set(lo,hi), on(bool)
+function dualUI(px,band,on){const c=$(px+'_dual').parentNode;c.classList.toggle('off',!on);$(px+'_ron').checked=on;
+ const [lo,hi]=band;$(px+'_lo').value=lo;$(px+'_hi').value=hi;
+ const P=v=>(v-0.01)/0.98*100;$(px+'_rfill').style.left=P(lo)+'%';$(px+'_rfill').style.right=(100-P(hi))+'%';
+ $(px+'_vr').textContent=f2(lo)+'–'+f2(hi)}
+function dualWire(px,get,set,toggle){const lo=$(px+'_lo'),hi=$(px+'_hi');
+ lo.addEventListener('input',()=>{let a=+lo.value,[,b]=get();if(a>=b)a=Math.round((b-0.01)*100)/100;set(a,b)});
+ hi.addEventListener('input',()=>{let b=+hi.value,[a]=get();if(b<=a)b=Math.round((a+0.01)*100)/100;set(a,b)});
+ $(px+'_ron').addEventListener('change',e=>toggle(e.target.checked))}
 function slider(id,lab,min,max,step,val){return`<div class="row"><label for="${id}">${lab}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}"><output id="${id}_o"></output></div>`}
 
 // ---------- PART 1: single model, exact binormal ----------
 const MU1=Math.SQRT2*invPhi(0.80);
-const A={prev:0.30,pt:0.40,hon:false,h:0.02};
+const A={prev:0.30,pt:0.40,hon:false,h:0.02,ron:false};
 const Ah=()=>A.hon?A.h:0;
 function calcA(prev,pt,h){const a=logit(prev)-MU1*MU1/2,xt=(logit(pt)-a)/MU1,tpr=1-Phi(xt-MU1),fpr=1-Phi(xt),w=pt/(1-pt);
  return{tpr,fpr,tnr:1-fpr,w,nb:prev*tpr-(1-prev)*fpr*w-h,all:allNB(prev,pt)}}
 function drawA(){const h=Ah(),r=calcA(A.prev,A.pt,h);
- drawDCA($('a_dca'),{prev:A.prev,pt:A.pt,band:[T.lo,T.hi],ymin:Math.min(-0.05,-h-0.03),series:[{ys:G.map(p=>calcA(A.prev,p,h).nb),c:'var(--model)',at:r.nb}]});
+ dualUI('a',[T.lo,T.hi],A.ron);$('a_bandk').classList.toggle('hide',!A.ron);
+ drawDCA($('a_dca'),{prev:A.prev,pt:A.pt,band:A.ron?[T.lo,T.hi]:null,ymin:Math.min(-0.05,-h-0.03),series:[{ys:G.map(p=>calcA(A.prev,p,h).nb),c:'var(--model)',at:r.nb}]});
  const a=logit(A.prev)-MU1*MU1/2,P=[],E=[],Nn=[];
  for(let i=0;i<=240;i++){const p=0.002+i*(0.996/240),x=(logit(p)-a)/MU1,j=1/(MU1*p*(1-p));P.push(p);E.push(A.prev*phi(x-MU1)*j);Nn.push((1-A.prev)*phi(x)*j)}
  drawDen($('a_den'),A.pt,P,E,Nn,'Predicted risk');
- const ysr=G.map(p=>calcA(A.prev,p,h).nb),rv=rangeVerdict(ysr,A.prev,T.lo,T.hi);$('a_rv').textContent=rv.t+(A.pt<T.lo||A.pt>T.hi?` The chosen threshold ${f2(A.pt)} lies outside this range.`:'')}
+ const ysr=G.map(p=>calcA(A.prev,p,h).nb),rv=rangeVerdict(ysr,A.prev,T.lo,T.hi);$('a_rv').innerHTML=A.ron?rv.t+(A.pt<T.lo||A.pt>T.hi?` The chosen threshold ${f2(A.pt)} lies outside this range.`:''):'';$('a_rv').classList.toggle('hide',!A.ron)}
 function renderA(){const h=Ah(),r=calcA(A.prev,A.pt,h),hs=A.hon?` − ${A.h.toFixed(3)}`:'',hh=A.hon?' − harm':'';
  $('a_vpt').textContent=f2(A.pt);$('a_vprev').textContent=f2(A.prev);$('a_vh').textContent=A.h.toFixed(3);
  $('a_nb').textContent=f3(r.nb);const net=Math.round(r.nb*1000);
  $('a_nbper').textContent=net>=0?`= ${net} net true positives per 1,000 people`:`= ${-net} net harmful decisions per 1,000 people`;
- const v=$('a_verdict');
- if(r.nb>r.all&&r.nb>0){v.className='verdict v-good';v.textContent=`The model beats both defaults: treat all (${f3(r.all)}) and treat none (0).`}
- else if(r.all>=r.nb&&r.all>0){v.className='verdict v-warn';v.textContent=`Treating everyone is at least as good here (${f3(r.all)}): the model adds nothing at this threshold.`}
- else{v.className='verdict v-bad';v.textContent='Treating no one is best here: using the model would do net harm at this threshold.'}
+ const v=$('a_verdict'),vb=$('a_res');
+ if(r.nb>r.all&&r.nb>0){vb.className='verdict res v-good';v.textContent=`At this threshold, the model is estimated to have higher net benefit than the default strategies treat all (${f3(r.all)}) and treat none (0).`}
+ else if(r.all>=r.nb&&r.all>0){vb.className='verdict res v-bad';v.textContent=`At this threshold, the model (${f3(r.nb)}) is estimated to have lower net benefit than the default strategy treat all (${f3(r.all)}), so using it instead may be clinically harmful.`}
+ else{vb.className='verdict res v-bad';v.textContent=`At this threshold, the model (${f3(r.nb)}) is estimated to have lower net benefit than the default strategy treat none (0), so using it may be clinically harmful.`}
  const k=(1-A.pt)/A.pt,fk=x=>x>=10?x.toFixed(0):x.toFixed(1);
  $('a_ex').innerHTML=`At p<sub>t</sub> = ${f2(A.pt)}, one true positive is worth <b>${fk(k)}</b> false positives. You would treat up to <b>${fk(1/A.pt)}</b> people to reach one who benefits.`;
- $('a_f1').innerHTML=`NB = TPR × π − (1 − TNR) × (1 − π) × ${fr('p<sub>t</sub>','1 − p<sub>t</sub>')}${hh}<br>NB = ${f2(r.tpr)} × ${f2(A.prev)} − (1 − ${f2(r.tnr)}) × (1 − ${f2(A.prev)}) × ${fr(f2(A.pt),'1 − '+f2(A.pt))}${hs} = <span class="res">${f3(r.nb)}</span>`;
+ $('a_f1').innerHTML=`NB = TPR × π − (1 − TNR) × (1 − π) × ${fr('p<sub>t</sub>','1 − p<sub>t</sub>')}${hh}<br>NB = ${f2(r.tpr)} × ${f2(A.prev)} − (1 − ${f2(r.tnr)}) × (1 − ${f2(A.prev)}) × ${fr(f2(A.pt),'1 − '+f2(A.pt))}${hs}`;
  const np=Math.round(1000*A.prev),tp=Math.round(np*r.tpr),fn=np-tp,fp=Math.round((1000-np)*r.fpr),tn=1000-np-fp;
- $('a_f2').innerHTML=`NB = ${fr('TP','N')} − ${fr('FP','N')} × ${fr('p<sub>t</sub>','1 − p<sub>t</sub>')}${hh}<br>NB = ${fr(tp,'1000')} − ${fr(fp,'1000')} × ${fr(f2(A.pt),'1 − '+f2(A.pt))}${hs} ≈ <span class="res">${f3(tp/1000-fp/1000*r.w-h)}</span>`;
+ $('a_f2').innerHTML=`NB = ${fr('TP','N')} − ${fr('FP','N')} × ${fr('p<sub>t</sub>','1 − p<sub>t</sub>')}${hh}<br>NB = ${fr(tp,'1000')} − ${fr(fp,'1000')} × ${fr(f2(A.pt),'1 − '+f2(A.pt))}${hs}`;
  $('a_vs').textContent=Math.round(r.tpr*100)+'%';$('a_vsp').textContent=Math.round(r.tnr*100)+'%';
  $('a_bs').style.width=(r.tpr*100)+'%';$('a_bsp').style.width=(r.tnr*100)+'%';
- const dots=(n,c)=>`<div class="dots">${('<i class="'+c+'"></i>').repeat(Math.round(n/10))}</div>`,cell=(l,n,c)=>`<div class="cell"><p>${l} ${n}</p>${dots(n,c)}</div>`;
- $('a_cm').innerHTML=`<span></span><span class="h">With event</span><span class="h">Without event</span><span class="rh">Treated</span>${cell('True pos.',tp,'d-tp')}${cell('False pos.',fp,'d-fp')}<span class="rh">Not treated</span>${cell('False neg.',fn,'d-fn')}${cell('True neg.',tn,'d-tn')}`;
+ const dots=(n,c)=>`<div class="dots">${('<i class="'+c+'"></i>').repeat(Math.round(n/10))}</div>`,cell=(l,n,c)=>`<div class="cell"><p>${l} <span>(n = ${n})</span></p>${dots(n,c)}</div>`;
+ $('a_cm').innerHTML=`<span></span><span class="h">With event</span><span class="h">Without event</span><span class="rh">Treated</span>${cell('True positive',tp,'d-tp')}${cell('False positive',fp,'d-fp')}<span class="rh">Not treated</span>${cell('False negative',fn,'d-fn')}${cell('True negative',tn,'d-tn')}`;
  drawA()}
 $('a_pt').addEventListener('input',e=>{A.pt=+e.target.value;renderA()});
 $('a_prev').addEventListener('input',e=>{A.prev=+e.target.value;renderA()});
 $('a_h').addEventListener('input',e=>{A.h=+e.target.value;renderA()});
-$('a_hon').addEventListener('change',e=>{A.hon=e.target.checked;for(const id of['a_hrow','a_hcap'])$(id).classList.toggle('hide',!A.hon);renderA()});
+$('a_hon').addEventListener('change',e=>{A.hon=e.target.checked;$('a_h').disabled=!A.hon;$('a_hon').closest('.hcell').classList.toggle('off',!A.hon);$('a_hcap').classList.toggle('hide',!A.hon);renderA()});
 
 // ---------- PART 2: discrimination scenarios ----------
 const PRE={free:{prev:.33,pt:.33,a1:.80,a2:.60,v1:1,v2:1,h1on:false,h2on:false,h1:.02,h2:.02},
  '1a':{prev:.30,pt:.27,a1:.80,a2:.80,v1:1,v2:2.2,h1on:false,h2on:false,h1:.02,h2:.02},
  '1b':{prev:.40,pt:.60,a1:.80,a2:.70,v1:.5,v2:1.6,h1on:false,h2on:false,h1:.02,h2:.02},
  '2':{prev:.20,pt:.10,a1:.80,a2:.70,v1:1,v2:1,h1on:true,h2on:false,h1:.03,h2:.02}};
-const STORY={free:'Compare two models freely: change their AUC, their classification profile and their test harm.',
+const STORY={free:'',
  '1a':'Two models predict the same clinical outcome, and we want to know which is better suited in practice. Both have the same AUC, so discrimination alone gives no basis for choosing.',
- '1b':'Two models predict the same outcome. The chosen model would decide whether to start an intervention with moderate to high cost, so a reasonable threshold range is 0.55 to 0.65. Model 1 discriminates better than model 2. Without a DCA, you might pick model 1.',
- '2':'We want to avoid missing true positives, e.g. because of severe clinical consequences, so the threshold is low (7% to 12%). Model 1 is more complex and needs hard-to-obtain data, but has a higher AUC than model 2, which uses easy-access data. The classification profile is fixed at 1.0 for both models here, giving symmetric ROC curves.'};
+ '1b':'Two models predict the same clinical outcome, and we want to know which is better suited in practice. The chosen model would decide whether to start an intervention with moderate to high cost. For a reasonable threshold range, we might decide that individuals should be considered for intervention only if their risk is at least 55%-65%, i.e. a threshold range of 0.55 to 0.65. Model 1 has a higher discrimination performance than model 2. Without performing a DCA, you might choose model 1 as better suited for clinical practice.',
+ '2':'We want to avoid missing true positives, e.g. because of severe clinical consequences. Thus, the decision threshold is set relatively low (7% to 12%). Model 1 is more complex and requires hard-to-obtain data, but has a higher AUC than model 2, which uses easy-access data. The classification profile is fixed at 1.0 for both models here, giving symmetric ROC curves.'};
 const INFO={'1a':'Both ROC curves enclose the same area, but their shapes differ: the two models differ in <i>how</i> they predict, i.e. in their classification profile.',
  '1b':'The models differ both in the shape of their ROC curves (their classification profiles, as in scenario 1a) and in the area under them (0.80 vs. 0.70).',
- '2':'Accounting for the test harm of model 1: we would subject at most about 30 people to its data collection to find one true positive, if the model were perfect. The reciprocal of 30 is about 0.03.'};
+ '2':'Accounting for the test harm of model 1: we would subject at most about 30 people to its data collection to find one true positive, if the model were perfect <span class="src">(Vickers et al., 2019)</span>. The reciprocal of 30 is about 0.03.'};
 const INS={free:'With two models of similar classification profile, <b>the model with the higher AUC has net benefit across a wider range of thresholds.</b>',
  '1a':'Both models have the <b>same AUC</b>, but different classification profiles. Model 1 acts as an all-rounder and has higher net benefit at <b>lower thresholds</b>. Model 2 acts as a specialist and keeps higher net benefit at <b>higher thresholds</b>, because it identifies a high-risk subgroup with more certainty. <b>Depending on the clinical context, i.e. the threshold range, a model can be beneficial or even harmful.</b>',
- '1b':'<b>Although model 1 discriminates better, it has lower net benefit in the threshold range 0.55 to 0.65.</b> Model 1 acts as a low-risk specialist, model 2 as a high-risk specialist. For this clinical context, <b>model 2 has higher clinical utility.</b>',
+ '1b':'<b>Although model 1 discriminates better, it has lower net benefit in the threshold range 0.55 to 0.65.</b> This is because model 1 acts more like a <i>Low-Risk Specialist</i>, while model 2 acts more like an <i>High-Risk Specialist</i>. For this clinical context, <b>model 2 is estimated to have higher clinical utility.</b> <b>Different model qualities can be more or less beneficial or even harmful in different clinical contexts (reflected in the respective selected threshold range).</b>',
  '2':'Once its test harm is counted, model 1 falls <b>below treating everyone across the 7% to 12% range, despite its higher AUC</b>: using it would be clinically harmful. Model 2 is the best strategy across this range, although only slightly better than treating everyone. <b>At such low thresholds, treating everyone is a strong default that any model has to beat.</b>'};
-const B={mode:'free',...PRE.free};
-const PROF='1.0 = balanced all-rounder. Above 1 = high-risk specialist, more confident for high-risk people (suits higher thresholds). Below 1 = low-risk specialist (suits lower thresholds, e.g. screening).';
-for(const k of[1,2])$('b_mod'+k).innerHTML=`<h2 class="mh"><span class="sw-dot" style="background:var(--m${k})"></span>Model ${k}</h2>
- ${slider('b_a'+k,'AUC',0.55,0.95,0.01,0.8)}<div id="b_vw${k}">${slider('b_v'+k,'Profile',0.4,2.5,0.05,1)}<p class="cap">${PROF}</p></div>
+const B={mode:'free',...PRE.free,ron:false,band:[0.05,0.20]};
+const PROF=`Adjusts the <b>model's classification profile</b> (illustrating how it distributes risk predictions).<ul class="plist">
+ <li><b>1.0</b> = <i>The Balanced All-Rounder</i>. The model performs more consistently across the risk spectrum.</li>
+ <li><b>&gt; 1.0</b> = <i>The High-Risk Specialist</i>. The model predicts more confidently for higher-risk patients, making it more fitting for higher decision thresholds.</li>
+ <li><b>&lt; 1.0</b> = <i>The Low-Risk Specialist</i>. The model predicts more confidently for lower-risk patients, making it more fitting for lower decision thresholds (e.g. easy-to-access screening).</li></ul>`;
+for(const k of[1,2])$('b_mod'+k).innerHTML=`<h2 class="mh" style="color:var(--m${k})"><span class="sw-dot" style="background:var(--m${k})"></span>Model ${k}</h2>
+ ${slider('b_a'+k,'AUC',0.55,0.95,0.01,0.8)}<div id="b_vw${k}">${slider('b_v'+k,`Profile<button type="button" class="qi" aria-expanded="false" aria-controls="b_pi${k}" aria-label="What does the classification profile mean?">?</button>`,0.4,2.5,0.05,1)}<div class="cap hide" id="b_pi${k}">${PROF}</div></div>
  <label class="sw"><input type="checkbox" id="b_hon${k}">Include test harm</label><div class="hide" id="b_hw${k}">${slider('b_h'+k,'Test harm',0,0.1,0.005,0.02)}</div>`;
 let BR=null;
 function computeB(){const h1=B.h1on?B.h1:0,h2=B.h2on?B.h2:0;
  const m1=simulate(B.a1,B.prev,B.v1,101),m2=simulate(B.a2,B.prev,B.v2,202);
  BR={m1,m2,h1,h2,c1:nbCurve(m1,B.prev,h1),c2:nbCurve(m2,B.prev,h2),k1:m1.k||(m1.k=kde(m1)),k2:m2.k||(m2.k=kde(m2)),r1:m1.r||(m1.r=roc(m1)),r2:m2.r||(m2.r=roc(m2))}}
-const bandB=()=>B.mode==='1b'?[0.55,0.65]:B.mode==='2'?[0.07,0.12]:[T.lo,T.hi];
+const SBAND={'1b':[0.55,0.65],'2':[0.07,0.12]};   // scenario ranges; free analysis uses the shared range, 1a starts without one
+const ownBand=()=>!!SBAND[B.mode]||B.mode==='1a';
+const bandB=()=>B.ron?(ownBand()?B.band:[T.lo,T.hi]):null;
 function drawB(){if(!BR)return;const R=BR,n1=at(R.m1,B.prev,B.pt,R.h1),n2=at(R.m2,B.prev,B.pt,R.h2),bd=bandB();
- $('b_bandl').textContent=(B.mode==='1b'||B.mode==='2')?'Range from scenario':'Reasonable range (set in Threshold)';
- $('b_rv').innerHTML=rangeBest([{n:'Model 1',v:i=>R.c1[i]},{n:'Model 2',v:i=>R.c2[i]},{n:'Treat all',v:i=>allNB(B.prev,G[i])},{n:'Treat none',v:()=>0}],bd[0],bd[1]);
+ dualUI('b',ownBand()?B.band:[T.lo,T.hi],B.ron);$('b_bandk').classList.toggle('hide',!bd);
+ const mB=[{n:'Model 1',v:i=>R.c1[i]},{n:'Model 2',v:i=>R.c2[i]}];
+ resBox('b',judge([{n:'Model 1',v:()=>n1},{n:'Model 2',v:()=>n2}],[0],()=>B.pt,()=>allNB(B.prev,B.pt),TOL,true),bd?judge(mB,gIdx(bd[0],bd[1]),i=>G[i],i=>allNB(B.prev,G[i]),TOL,false):null);
+ $('b_bandl').textContent=SBAND[B.mode]?'Range from scenario':'Reasonable range';
  drawDCA($('b_dca'),{prev:B.prev,pt:B.pt,band:bd,ymin:Math.min(-0.05,-Math.max(R.h1,R.h2)-0.03),series:[{ys:R.c1,c:'var(--m1)',at:n1},{ys:R.c2,c:'var(--m2)',at:n2}]});
  drawDen($('b_den1'),B.pt,R.k1.P,R.k1.E,R.k1.N);drawDen($('b_den2'),B.pt,R.k2.P,R.k2.E,R.k2.N,'Predicted risk');
  drawSq($('b_roc'),[{x:R.r1.F,y:R.r1.T,c:'var(--m1)'},{x:R.r2.F,y:R.r2.T,c:'var(--m2)'}],'False positive rate');
@@ -511,21 +636,26 @@ function textB(){const o={b_pt:B.pt,b_prev:B.prev,b_a1:B.a1,b_a2:B.a2,b_v1:B.v1,
  $('b_h1_o').textContent=B.h1.toFixed(3);$('b_h2_o').textContent=B.h2.toFixed(3);
  for(const k of[1,2]){$('b_hw'+k).classList.toggle('hide',!B['h'+k+'on']);$('b_vw'+k).classList.toggle('hide',B.mode==='2')}
  for(const b of $('b_pills').children)b.setAttribute('aria-pressed',b.dataset.m===B.mode);
- $('b_story').textContent=STORY[B.mode];
+ $('b_story').textContent=STORY[B.mode];$('b_story').classList.toggle('hide',!STORY[B.mode]);
  const info=$('b_info');info.classList.toggle('hide',!INFO[B.mode]);info.innerHTML=INFO[B.mode]||'';
- const d=PRE.free,isDef=B.mode!=='free'||['prev','pt','a1','a2','v1','v2','h1on','h2on'].every(k=>B[k]===d[k]);
+ const d=PRE.free,sb=SBAND[B.mode],isDef=B.mode!=='free'&&(!sb||B.ron&&B.band[0]===sb[0]&&B.band[1]===sb[1])||B.mode==='free'&&['prev','pt','a1','a2','v1','v2','h1on','h2on'].every(k=>B[k]===d[k]);
  const ins=$('b_ins');ins.classList.toggle('hide',!isDef);ins.innerHTML=INS[B.mode]}
 function renderB(){textB();computeB();drawB()}
-function setMode(md){Object.assign(B,{mode:md},PRE[md]);uiB();renderB()}
+function setMode(md){Object.assign(B,{mode:md},PRE[md],{ron:!!SBAND[md],band:(SBAND[md]||[T.lo,T.hi]).slice()});uiB();renderB()}
 for(const b of $('b_pills').children)b.addEventListener('click',()=>setMode(b.dataset.m));
+function syncT(){$('t_lo').value=T.lo;$('t_hi').value=T.hi;renderT()}
+dualWire('a',()=>[T.lo,T.hi],(lo,hi)=>{T.lo=lo;T.hi=hi;syncT();drawA()},on=>{A.ron=on;drawA()});
+dualWire('b',()=>ownBand()?B.band:[T.lo,T.hi],(lo,hi)=>{if(ownBand())B.band=[lo,hi];else{T.lo=lo;T.hi=hi;syncT()}textB();drawB()},on=>{B.ron=on;textB();drawB()});
 for(const[id,k]of[['b_pt','pt'],['b_prev','prev'],['b_a1','a1'],['b_a2','a2'],['b_v1','v1'],['b_v2','v2'],['b_h1','h1'],['b_h2','h2']])
  $(id).addEventListener('input',e=>{B[k]=+e.target.value;renderB()});
+for(const q of document.querySelectorAll('#v-discrimination .qi'))q.addEventListener('click',()=>{const o=q.getAttribute('aria-expanded')!=='true';
+ q.setAttribute('aria-expanded',o);$(q.getAttribute('aria-controls')).classList.toggle('hide',!o)});
 for(const k of[1,2])$('b_hon'+k).addEventListener('change',e=>{B['h'+k+'on']=e.target.checked;renderB()});
 
 // ---------- PART 3: calibration (logits divided by the slope factor) ----------
-const C={prev:.33,pt:.33,f:[0.4,1.0,2.0]};
-$('c_mods').innerHTML=[1,2,3].map(k=>`<div style="${k>1?'margin-top:14px;padding-top:12px;border-top:1px solid var(--line)':''}"><h3 class="mh"><span class="sw-dot" style="background:var(--c${k})"></span>Model ${k}</h3>
- ${slider('c_f'+k,'Cal. slope',0.1,3,0.1,C.f[k-1])}<p class="cap" id="c_d${k}"></p></div>`).join('')+
+const C={prev:.33,pt:.33,f:[0.4,1.0,2.0],ron:false};
+$('c_mods').innerHTML=[1,2,3].map(k=>`<div style="${k>1?'margin-top:14px;padding-top:12px;border-top:1px solid var(--line)':''}"><h3 class="mh" style="color:var(--c${k})"><span class="sw-dot" style="background:var(--c${k})"></span>Model ${k}</h3>
+ ${slider('c_f'+k,'Cal. slope',0.1,3,0.1,C.f[k-1])}<p class="note info" id="c_d${k}"></p></div>`).join('')+
  `<p class="cap" style="margin-top:14px">The calibration slope equals the factor by which the model's true log-odds are divided. Because predictions are rescaled around 50%, the average prediction also drifts away from the prevalence when π ≠ 0.5.</p>`;
 const desc=f=>f<0.95?'<b>Overconfident.</b> Predictions are more extreme (closer to 0 and 1) than the observed risks, so the calibration curve is flatter than the diagonal.'
  :f>1.05?'<b>Underconfident.</b> Predictions are pulled towards 0.5, less extreme than the observed risks, so the calibration curve is steeper than the diagonal.'
@@ -535,8 +665,11 @@ function computeC(){const base=simulate(0.80,C.prev,1,303);CR=C.f.map(f=>{const 
 function calPts(m){const n=new Array(10).fill(0),sp=new Array(10).fill(0),sy=new Array(10).fill(0);
  for(let i=0;i<N;i++){const b=Math.min(9,Math.floor(m.p[i]*10));n[b]++;sp[b]+=m.p[i];sy[b]+=m.y[i]}
  const x=[],y=[];for(let b=0;b<10;b++)if(n[b]){x.push(sp[b]/n[b]);y.push(sy[b]/n[b])}return{x,y}}
-function drawC(){if(!CR)return;const cols=['var(--c1)','var(--c2)','var(--c3)'],nbs=CR.map(r=>at(r.m,C.prev,C.pt,0));
- drawDCA($('c_dca'),{prev:C.prev,pt:C.pt,ymin:-0.05,series:CR.map((r,i)=>({ys:r.ys,c:cols[i],at:nbs[i]}))});
+function drawC(){if(!CR)return;const cols=['var(--c1)','var(--c2)','var(--c3)'],nbs=CR.map(r=>at(r.m,C.prev,C.pt,0)),bd=C.ron?[T.lo,T.hi]:null;
+ dualUI('c',[T.lo,T.hi],C.ron);$('c_bandk').classList.toggle('hide',!bd);
+ resBox('c',judge(nbs.map((v,i)=>({n:'Model '+(i+1),v:()=>v})),[0],()=>C.pt,()=>allNB(C.prev,C.pt),TOL,true),
+  bd?judge(CR.map((r,i)=>({n:'Model '+(i+1),v:j=>r.ys[j]})),gIdx(bd[0],bd[1]),i=>G[i],i=>allNB(C.prev,G[i]),TOL,false):null);
+ drawDCA($('c_dca'),{prev:C.prev,pt:C.pt,band:bd,ymin:-0.05,series:CR.map((r,i)=>({ys:r.ys,c:cols[i],at:nbs[i]}))});
  drawSq($('c_cal'),CR.map((r,i)=>({...calPts(r.m),c:cols[i]})),'Mean predicted risk',true);
  nbTable($('c_tab'),[...nbs.map((v,i)=>({n:`Model ${i+1} <small>(slope ${C.f[i].toFixed(1)})</small>`,v,c:cols[i]})),{n:'Treat all',v:allNB(C.prev,C.pt),c:'var(--ink)'},{n:'Treat none',v:0,c:'var(--mute)'}]);
  $('c_ptl').textContent=f2(C.pt)}
@@ -545,6 +678,7 @@ function renderC(){$('c_vpt').textContent=f2(C.pt);$('c_vprev').textContent=f2(C
 $('c_pt').addEventListener('input',e=>{C.pt=+e.target.value;renderC()});
 $('c_prev').addEventListener('input',e=>{C.prev=+e.target.value;renderC()});
 for(const k of[1,2,3])$('c_f'+k).addEventListener('input',e=>{C.f[k-1]=+e.target.value;renderC()});
+dualWire('c',()=>[T.lo,T.hi],(lo,hi)=>{T.lo=lo;T.hi=hi;syncT();drawC()},on=>{C.ron=on;drawC()});
 
 // ---------- THRESHOLD tab ----------
 const T={k:9,lo:0.05,hi:0.20};
@@ -553,16 +687,36 @@ const PDESC={'0.05-0.2':'Closer monitoring, e.g. extra appointments after a high
  '0.4-0.7':'Burdensome intervention with substantial side effects or restrictions: only a high risk justifies it.'};
 const fk=x=>(x>=9.95||Math.abs(x-Math.round(x))<0.05)?Math.round(x).toString():x.toFixed(1);
 const fpt=p=>p<0.1?p.toFixed(3):p.toFixed(2);
-function rangeVerdict(ys,prev,lo,hi){let win=[],tot=0;
- for(let i=0;i<G.length;i++){const p=G[i];if(p<lo-1e-9||p>hi+1e-9)continue;tot++;if(ys[i]>Math.max(allNB(prev,p),0)+1e-9)win.push(p)}
- if(tot&&win.length===tot)return{c:'v-good',t:`The model beats treat all and treat none across the whole range ${f2(lo)}–${f2(hi)}.`};
- if(win.length)return{c:'v-warn',t:`The model beats both defaults only between ${f2(win[0])} and ${f2(win[win.length-1])}: across the full range ${f2(lo)}–${f2(hi)} its benefit is unproven.`};
- return{c:'v-bad',t:`The model never beats both defaults in the range ${f2(lo)}–${f2(hi)}.`}}
-function rangeBest(rows,lo,hi){let best=null,same=true;
- for(let i=0;i<G.length;i++){const p=G[i];if(p<lo-1e-9||p>hi+1e-9)continue;let bi=0;rows.forEach((r,j)=>{if(r.v(i)>rows[bi].v(i)+1e-9)bi=j});
-  if(best===null)best=bi;else if(bi!==best)same=false}
- if(best===null)return'';
- return same?`Across the range ${f2(lo)}–${f2(hi)}: <b>${rows[best].n}</b> is best throughout.`:`Across the range ${f2(lo)}–${f2(hi)}: <b>the best strategy changes</b>, so no strategy is clearly preferable.`}
+// ---------- judging strategies (DCA gives estimates, so the wording stays cautious) ----------
+const TOL=0.001;   // simulated curves: ignore differences below 0.001 net benefit
+const gIdx=(lo,hi)=>G.map((p,i)=>i).filter(i=>G[i]>=lo-1e-9&&G[i]<=hi+1e-9);
+// runs of thresholds where a model falls below the better default strategy
+function lossSegs(idxs,P,v,allF,tol){const segs=[];let cur=null,last=-2;
+ idxs.forEach((k,j)=>{const a=allF(k);if(v(k)<Math.max(a,0)-tol){const d=a>0?'treat all':'treat none';
+  if(cur&&j===last+1){cur.b=P(k);cur.d.add(d)}else{cur={a:P(k),b:P(k),d:new Set([d])};segs.push(cur)}last=j}});
+ return segs.map(x=>({a:x.a,b:x.b,d:[...x.d].join(' or ')}))}
+const segTxt=sg=>sg.map(x=>`below the default strategy ${x.d} ${x.a===x.b?'at '+f2(x.a):'between '+f2(x.a)+' and '+f2(x.b)}`).join(' and ');
+const listN=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+// models: [{n,v:k=>NB}], idxs: thresholds to judge, P: k=>threshold, allF: k=>NB of treat all
+function judge(models,idxs,P,allF,tol,single){if(!idxs.length)return null;
+ const H=[],S=[];models.forEach(m=>{const sg=lossSegs(idxs,P,m.v,allF,tol);(sg.length?H:S).push({...m,sg})});
+ let best=null,same=true;for(const k of idxs){const vals=[...models.map(m=>m.v(k)),allF(k),0];let bi=0;vals.forEach((x,j)=>{if(x>vals[bi]+1e-9)bi=j});if(best===null)best=bi;else if(bi!==best)same=false}
+ const lo=P(idxs[0]),hi=P(idxs[idxs.length-1]),one=models.length===1,
+  where=single?`at this threshold (${f2(lo)})`:`across the whole selected threshold range (${f2(lo)}–${f2(hi)})`,
+  harm=m=>single?`${m.n} is estimated to have lower net benefit than the default strategy ${m.sg[0].d} at this threshold and may be clinically harmful here.`
+   :`${m.n} falls ${segTxt(m.sg)} and may be clinically harmful there.`;
+ if(same&&best<models.length)return{c:H.length?'v-warn':'v-good',t:one?`The model is estimated to have higher net benefit than the default strategies treat all and treat none ${where}.`
+  :`<b>${models[best].n}</b> is estimated to have the highest net benefit ${where}.`+H.map(m=>' '+harm(m)).join('')};
+ if(same)return{c:'v-bad',t:`The default strategy <b>${['treat all','treat none'][best-models.length]}</b> is estimated to have the highest net benefit ${where}. Using ${one?'the model':'any of the models'} instead may be clinically harmful.`};
+ if(one){const m=H[0]||{sg:[]},n=m.sg.reduce((a,x)=>a+idxs.filter(k=>P(k)>=x.a-1e-9&&P(k)<=x.b+1e-9).length,0);
+  return n>=idxs.length?{c:'v-bad',t:`Across the whole selected threshold range (${f2(lo)}–${f2(hi)}), the model is estimated to have lower net benefit than a default strategy and may be clinically harmful.`}
+   :{c:'v-warn',t:`Within the selected threshold range (${f2(lo)}–${f2(hi)}), the model falls ${segTxt(m.sg)} and may be clinically harmful there. In the rest of the range it is estimated to have higher net benefit than both default strategies.`}}
+ if(!H.length)return{c:'v-warn',t:`All models are estimated to have higher net benefit than both default strategies ${where}. Which model is best depends on the exact threshold, so no single model is clearly preferable.`};
+ if(S.length)return{c:'v-warn',t:`<b>${listN(S.map(m=>m.n))}</b> ${S.length>1?'stay':'stays'} above both default strategies ${where}, while ${H.map(harm).join(' ').replace(/^./,c=>c)} <b>${listN(S.map(m=>m.n))}</b> ${S.length>1?'are':'is'} therefore estimated to be the safer choice${S.length>1?'s':''} in this range.`};
+ return{c:'v-bad',t:`No model stays above both default strategies ${where}. `+H.map(harm).join(' ')}}
+function rangeVerdict(ys,prev,lo,hi){return judge([{n:'The model',v:i=>ys[i]}],gIdx(lo,hi),i=>G[i],i=>allNB(prev,G[i]),1e-9,false)||{c:'',t:''}}
+function resBox(px,thr,rng){const b=$(px+'_res');b.className='verdict res '+(rng||thr).c;$(px+'_vt').innerHTML=thr.t;
+ $(px+'_rv').innerHTML=rng?rng.t:'';$(px+'_rv').classList.toggle('hide',!rng)}
 function drawPic(){const s=$('t_pic'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
  // k >= 1: 1 person who benefits + k unnecessary interventions; k < 1: 1 unnecessary intervention + 1/k people who benefit
  const k=T.k,flip=k<0.995,many=flip?1/k:k,total=1+many,n=Math.max(1,Math.ceil(total-1e-6)),frac=total-(n-1);
@@ -591,7 +745,7 @@ function renderT(){
 function drawT(){drawPic();
  const prev=A.prev,ys=G.map(p=>calcA(prev,p,0).nb),pt=1/(1+T.k);
  drawDCA($('t_dca'),{prev,pt:Math.min(0.99,Math.max(0.01,pt)),ymin:-0.05,band:[T.lo,T.hi],series:[{ys,c:'var(--model)',at:calcA(prev,pt,0).nb}]});
- const v=rangeVerdict(ys,prev,T.lo,T.hi),el=$('t_verdict');el.className='verdict '+v.c;el.textContent=v.t}
+ const v=rangeVerdict(ys,prev,T.lo,T.hi),el=$('t_verdict');el.className='verdict '+v.c;el.innerHTML=v.t}
 $('t_k').addEventListener('input',e=>{T.k=Math.exp(+e.target.value);renderT()});
 $('t_lo').addEventListener('input',e=>{T.lo=+e.target.value;if(T.lo>=T.hi){T.hi=Math.min(0.99,Math.round((T.lo+0.01)*100)/100);$('t_hi').value=T.hi}renderT()});
 $('t_hi').addEventListener('input',e=>{T.hi=+e.target.value;if(T.hi<=T.lo){T.lo=Math.max(0.01,Math.round((T.hi-0.01)*100)/100);$('t_lo').value=T.lo}renderT()});
