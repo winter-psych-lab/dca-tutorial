@@ -82,6 +82,7 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--model);outline-
 .row.nolab{grid-template-columns:minmax(0,1fr) 3.4em}
 .hcell.off .row{visibility:hidden}
 .colstack{display:flex;flex-direction:column;gap:18px}
+.refh{font-size:14px;margin:14px 0 6px}
 .plist{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
 .sub{margin:-4px 0 10px;font-size:14px;color:var(--mute)}
 .qi{font:inherit;font-size:12px;font-weight:700;width:22px;height:22px;margin-left:6px;padding:0;border-radius:50%;border:1.5px solid var(--mute);background:transparent;color:var(--mute);cursor:pointer;vertical-align:1px;position:relative}
@@ -188,6 +189,14 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
  #v-threshold .rangebar{grid-column:3;grid-template-columns:minmax(0,1fr)}
  #v-threshold>.card{align-self:stretch;display:flex;flex-direction:column}
  #v-threshold>.card .dcaf{flex:1 1 auto;height:auto;min-height:380px}
+ /* part 4: decision curves and calibration side by side, net benefit underneath, model controls on the right */
+ #v-calibration .colstack,#v-calibration .side,#v-calibration .s2{display:contents}
+ #v-calibration .c-dca{grid-column:1;grid-row:3;align-self:stretch;display:flex;flex-direction:column}
+ #v-calibration .c-dca .plots{flex:1 1 auto;display:flex;flex-direction:column}#v-calibration .c-dca .dcaf{flex:1 1 auto;height:auto;min-height:380px}
+ #v-calibration .s2>.card{grid-column:2;grid-row:3;align-self:stretch}
+ #v-calibration .c-nb{grid-column:1/3;grid-row:4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
+ #v-calibration .c-nb>h2{grid-column:1/-1}#v-calibration .c-nb>.res{margin:0}
+ #v-calibration .s3{grid-column:3;grid-row:3/5;align-self:start}
  #v-discrimination .sq{max-width:360px}
  #v-discrimination .sticky{align-self:stretch}
  #v-discrimination .sticky .plots{flex:1 1 auto;display:flex;flex-direction:column}#v-discrimination .sticky .dcaf{flex:1 1 auto;height:auto;min-height:380px}#v-discrimination .sticky{display:flex;flex-direction:column}
@@ -373,7 +382,7 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
    <output id="c_vr"></output></div>
  </section>
  <div class="sticky colstack">
- <section class="card" aria-label="Decision curves of three models">
+ <section class="card c-dca" aria-label="Decision curves of three models">
   <h2>Decision curves</h2>
   <div class="legend"><span><i style="border-color:var(--c1)"></i>Model 1</span><span><i style="border-color:var(--c2)"></i>Model 2</span><span><i style="border-color:var(--c3)"></i>Model 3</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>Treat all</span><span id="c_bandk" class="hide"><i class="band"></i>Reasonable range</span></div>
   <p class="ylab">Net benefit</p>
@@ -402,21 +411,25 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
 
 <footer>
  <p id="foot"></p>
- <details><summary>References</summary>
+ <details><summary>References and further reading</summary>
+  <h3 class="refh">References</h3>
   <p>Capogrosso, P., &amp; Vickers, A. J. (2019). A systematic review of the literature demonstrates some errors in the use of decision curve analysis but generally correct interpretation of findings. Med Decis Making, 39(5), 493–498. https://doi.org/10.1177/0272989X19832881</p>
-  <p>Baker, S. G., Van Calster, B., &amp; Steyerberg, E. W. (2012). Evaluating a new marker for risk prediction using the test tradeoff: An update. Int J Biostat, 8(1), 1–37. https://doi.org/10.1515/1557-4679.1395</p>
-  <p>Baker, S. G., Cook, N. R., Vickers, A., &amp; Kramer, B. S. (2009). Using relative utility curves to evaluate risk prediction. J R Stat Soc A, 172(4), 729–748. https://doi.org/10.1111/j.1467-985X.2009.00592.x</p>
   <p>Steyerberg, E. W., Vickers, A. J., Cook, N. R., et al. (2010). Assessing the performance of prediction models: A framework for some traditional and novel measures. Epidemiology, 21(1), 128–138. https://doi.org/10.1097/EDE.0b013e3181c30fb2</p>
-  <p>Van Calster, B., Collins, G. S., Vickers, A. J., et al. (2025). Evaluation of performance measures in predictive artificial intelligence models to support medical decisions: Overview and guidance. Lancet Digit Health, 7(12), 100916. https://doi.org/10.1016/j.landig.2025.100916</p>
   <p>Van Calster, B., &amp; Vickers, A. J. (2015). Calibration of risk prediction models: Impact on decision-analytic performance. Med Decis Making, 35(2), 162–169. https://doi.org/10.1177/0272989X14547233</p>
+  <p>Vickers, A. J., &amp; Elkin, E. B. (2006). Decision curve analysis: A novel method for evaluating prediction models. Med Decis Making, 26(6), 565–574. https://doi.org/10.1177/0272989X06295361</p>
+  <p>Vickers, A. J., Van Calster, B., &amp; Steyerberg, E. W. (2016). Net benefit approaches to the evaluation of prediction models, molecular markers, and diagnostic tests. BMJ, 352, i6. https://doi.org/10.1136/bmj.i6</p>
+  <p>Vickers, A. J., Van Calster, B., &amp; Steyerberg, E. W. (2019). A simple, step-by-step guide to interpreting decision curve analysis. Diagn Progn Res, 3(1), 18. https://doi.org/10.1186/s41512-019-0064-7</p>
+  <h3 class="refh">Further reading</h3>
+  <p class="cap">Not cited directly, but these works informed the tutorial.</p>
+  <p>Baker, S. G., Cook, N. R., Vickers, A., &amp; Kramer, B. S. (2009). Using relative utility curves to evaluate risk prediction. J R Stat Soc A, 172(4), 729–748. https://doi.org/10.1111/j.1467-985X.2009.00592.x</p>
+  <p>Baker, S. G., Van Calster, B., &amp; Steyerberg, E. W. (2012). Evaluating a new marker for risk prediction using the test tradeoff: An update. Int J Biostat, 8(1), 1–37. https://doi.org/10.1515/1557-4679.1395</p>
+  <p>Van Calster, B., Collins, G. S., Vickers, A. J., et al. (2025). Evaluation of performance measures in predictive artificial intelligence models to support medical decisions: Overview and guidance. Lancet Digit Health, 7(12), 100916. https://doi.org/10.1016/j.landig.2025.100916</p>
   <p>Van Calster, B., Wynants, L., Verbeek, J. F. M., et al. (2018). Reporting and interpreting decision curve analysis: A guide for investigators. Eur Urol, 74(6), 796–804. https://doi.org/10.1016/j.eururo.2018.08.038</p>
   <p>Vickers, A. J., Cronin, A. M., Elkin, E. B., &amp; Gonen, M. (2008). Extensions to decision curve analysis. BMC Med Inform Decis Mak, 8, 53. https://doi.org/10.1186/1472-6947-8-53</p>
-  <p>Vickers, A. J., &amp; Elkin, E. B. (2006). Decision curve analysis: A novel method for evaluating prediction models. Med Decis Making, 26(6), 565–574. https://doi.org/10.1177/0272989X06295361</p>
   <p>Vickers, A. J., &amp; Holland, F. (2021). Decision curve analysis to evaluate the clinical benefit of prediction models. Spine J, 21(10), 1643–1648. https://doi.org/10.1016/j.spinee.2021.02.024</p>
-  <p>Vickers, A. J., Van Calster, B., &amp; Steyerberg, E. W. (2016). Net benefit approaches to the evaluation of prediction models, molecular markers, and diagnostic tests. BMJ, 352, i6. https://doi.org/10.1136/bmj.i6</p>
   <p>Wynants, L., van Smeden, M., McLernon, D. J., Timmerman, D., Steyerberg, E. W., &amp; Van Calster, B. (2019). Three myths about risk thresholds for prediction models. BMC Med, 17, 192. https://doi.org/10.1186/s12916-019-1425-3</p>
-  <p>Vickers, A. J., Van Calster, B., &amp; Steyerberg, E. W. (2019). A simple, step-by-step guide to interpreting decision curve analysis. Diagn Progn Res, 3(1), 18. https://doi.org/10.1186/s41512-019-0064-7</p>
  </details>
+ <p class="cap">This tutorial builds on the interactive Streamlit app <a class="inl" href="https://github.com/winter-psych-lab/streamlit-decision-curve-analysis-demo">streamlit-decision-curve-analysis-demo</a> (Winter Psych Lab).</p>
 </footer>
 
 <script>
@@ -587,7 +600,7 @@ const INFO={'1a':'Both ROC curves enclose the same area, but their shapes differ
 const INS={free:'With two models of similar classification profile, <b>the model with the higher AUC has net benefit across a wider range of thresholds.</b>',
  '1a':'Both models have the <b>same AUC</b>, but different classification profiles. Model 1 acts as an all-rounder and has higher net benefit at <b>lower thresholds</b>. Model 2 acts as a specialist and keeps higher net benefit at <b>higher thresholds</b>, because it identifies a high-risk subgroup with more certainty. <b>Depending on the clinical context, i.e. the threshold range, a model can be beneficial or even harmful.</b>',
  '1b':'<b>Although model 1 discriminates better, it has lower net benefit in the threshold range 0.55 to 0.65.</b> This is because model 1 acts more like a <i>Low-Risk Specialist</i>, while model 2 acts more like an <i>High-Risk Specialist</i>. For this clinical context, <b>model 2 is estimated to have higher clinical utility.</b> <b>Different model qualities can be more or less beneficial or even harmful in different clinical contexts (reflected in the respective selected threshold range).</b>',
- '2':'Once its test harm is counted, model 1 falls <b>below treating everyone across the 7% to 12% range, despite its higher AUC</b>: using it would be clinically harmful. Model 2 is the best strategy across this range, although only slightly better than treating everyone. <b>At such low thresholds, treating everyone is a strong default that any model has to beat.</b>'};
+ '2':'Once its test harm is counted, model 1 falls <b>below treating everyone across most of the 7% to 12% range, despite its higher AUC</b>: using it would be clinically harmful. Model 2 is the best strategy across this range, although only slightly better than treating everyone. <b>At such low thresholds, treating everyone is a strong default that any model has to beat.</b>'};
 const B={mode:'free',...PRE.free,ron:false,band:[0.05,0.20]};
 const PROF=`Adjusts the <b>model's classification profile</b> (illustrating how it distributes risk predictions).<ul class="plist">
  <li><b>1.0</b> = <i>The Balanced All-Rounder</i>. The model performs more consistently across the risk spectrum.</li>
