@@ -149,7 +149,6 @@ details summary::-webkit-details-marker{display:none}
 details summary::before{content:"+";flex:none;width:20px;height:20px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
 details[open] summary::before{content:"−"}
 details p{margin:4px 0 10px 28px;font-size:15px}
-.kp details{border-bottom:1px solid var(--line)}.kp details:last-child{border-bottom:0}
 .rangebar{display:grid;gap:18px}
 @media(min-width:960px){.rangebar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .rv{margin:8px 0 0;font-size:14px;color:var(--mute)}.rv b{color:var(--ink)}
@@ -218,7 +217,7 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
 <main class="layout view hide" id="v-threshold">
  <div class="full">
   <h2>The threshold probability p<sub>t</sub></h2>
-  <p class="intro">The threshold is the one input to a decision curve that does not come from the data: the minimum predicted risk at which you would intervene <span class="src">(Vickers et al., 2019)</span>. It is a clinical value judgement about benefits and harms.</p>
+  <p class="intro">The threshold is the one input to a decision curve that does not come from the data: the minimum predicted risk at which you would intervene <span class="src">(Vickers et al., 2019)</span>. It is a clinical value judgement about benefits and harms. Because clinicians and patients weigh benefits and harms differently, you define a <b>reasonable threshold range</b> rather than a single value <span class="src">(Vickers et al., 2016)</span>. Two rules follow from this. First, <b>set the range before you look at the decision curves</b>, based on clinical considerations: which intervention follows a positive prediction, what it gains for those who need it and what it costs those who do not <span class="src">(Vickers et al., 2019)</span>. Second, <b>interpret the net benefit only within this range</b>: a model that wins only outside it, or only in a narrow part of it, has not shown clinical utility <span class="src">(Vickers et al., 2019; Capogrosso &amp; Vickers, 2019)</span>.</p>
  </div>
  <section class="card" aria-label="Find your threshold">
   <h2>Find your threshold</h2>
@@ -229,8 +228,7 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
   <p class="ptline">Threshold <b id="t_pt"></b></p>
   <ul class="eq"><li id="t_e1"></li><li id="t_e2"></li></ul>
   <details class="why"><summary><span>Why p<sub>t</sub> = harm / (harm + benefit)?</span></summary>
-   <div class="f" id="t_f"></div>
-   <p>You intervene when p × benefit ≥ (1 − p) × harm. At p = p<sub>t</sub> both sides are equal <span class="src">(Wynants et al., 2019)</span>. The odds p<sub>t</sub> / (1 − p<sub>t</sub>) are the exchange rate net benefit uses to weigh false against true positives <span class="src">(Vickers et al., 2016)</span>.</p>
+   <p>The odds p<sub>t</sub> / (1 − p<sub>t</sub>) are the exchange rate net benefit uses to weigh false against true positives <span class="src">(Vickers et al., 2016)</span>.</p>
   </details>
  </section>
  <section class="card" aria-label="Your range on the decision curve">
@@ -243,7 +241,7 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
  </section>
  <div class="full rangebar">
   <section class="card controls" aria-label="Threshold range"><h2>Reasonable range</h2>
-   <p class="cap" style="margin:-6px 0 4px">Optional here: you can switch the range on and adjust it later in the settings bar of each part.</p>
+   <p class="cap" style="margin:-6px 0 4px">The range you set here is used throughout the tutorial. In the other parts, switch on “Range” in the settings bar to show it on the decision curves; you can also adjust it there.</p>
    <div class="row"><label for="t_lo">From p<sub>t</sub></label><input class="thr" type="range" id="t_lo" min="0.01" max="0.98" step="0.01" value="0.05"><output id="t_vlo"></output></div>
    <div class="row"><label for="t_hi">To p<sub>t</sub></label><input class="thr" type="range" id="t_hi" min="0.02" max="0.99" step="0.01" value="0.20"><output id="t_vhi"></output></div>
   </section>
@@ -252,23 +250,9 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
     <button data-lo="0.05" data-hi="0.20">Closer monitoring</button><button data-lo="0.15" data-hi="0.40">Add-on medication</button><button data-lo="0.40" data-hi="0.70">Burdensome intervention</button>
    </div>
    <p class="cap" id="t_pdesc"></p>
+   <p class="note info">For illustration only: these example ranges were chosen for teaching and make no claim to be clinically correct.</p>
   </section>
  </div>
- <section class="card full" aria-label="Key points"><h2>Key points</h2>
-  <div class="kp">
-   <details><summary><b>Set the range from the clinical consequences, before looking at the curves.</b></summary>
-    <p>Ask which intervention follows a positive prediction, what it gains for those who need it and what it costs those who do not <span class="src">(Vickers et al., 2019)</span>. Below the lower bound hardly anyone would intervene, above the upper bound hardly anyone would decline <span class="src">(Vickers et al., 2016)</span>. Then check the net benefit across the range; picking the threshold where the model looks best reverses this logic <span class="src">(Vickers et al., 2019)</span>.</p></details>
-   <details><summary><b>Use a range, not a single value.</b></summary>
-    <p>Clinicians and patients weigh harms differently; you only need a sense of which thresholds make sense <span class="src">(Vickers et al., 2016)</span>. If a model wins across the whole range, it can be used without knowing each patient's own threshold <span class="src">(Vickers et al., 2019)</span>. If no one can name sensible thresholds, predicted risks cannot guide a decision <span class="src">(Vickers et al., 2016)</span>.</p></details>
-   <details><summary><b>Read the curve only inside that range.</b></summary>
-    <p>More than half of 50 reviewed DCA studies did not choose an appropriate range, and some claimed a useful model that won only over a narrow, possibly irrelevant part of it <span class="src">(Capogrosso &amp; Vickers, 2019)</span>. If the best strategy changes within the range, the benefit is unproven or limited to some preferences <span class="src">(Vickers et al., 2019)</span>.</p></details>
-   <details><summary><b>Never derive the threshold from the data.</b></summary>
-    <p>Criteria such as the Youden index assume that harms and benefits are equal, and data-driven optimal thresholds vary from sample to sample. The threshold is not part of the model: it depends on the setting and can change over time <span class="src">(Wynants et al., 2019)</span>.</p></details>
-   <details><summary><b>Thresholds need calibrated predictions.</b></summary>
-    <p>A predicted risk of 20% has to mean 20%, otherwise the threshold loses its meaning <span class="src">(Wynants et al., 2019)</span>. See <a class="inl" href="#calibration">Calibration</a>.</p></details>
-  </div>
-  <p class="cap">The example ranges above are chosen for teaching, not taken from the literature.</p>
- </section>
 </main>
 
 <!-- ========== PART 1 ========== -->
@@ -736,8 +720,8 @@ function renderT(){
  $('t_vk').textContent=k>=1?fk(k)+'×':'1/'+fk(1/k);
  $('t_pt').textContent='pₜ = '+fpt(pt);
  $('t_e1').innerHTML=`Odds <b>${k>=1?'1 : '+fk(k):fk(1/k)+' : 1'}</b>: one true positive is worth <b>${fk(k)}</b> false positives. <span class="src">(Vickers et al., 2016)</span>`;
- $('t_e2').innerHTML=k>=0.995?`At most <b>${fk(N)}</b> interventions per person who benefits. <span class="src">(Vickers et al., 2016)</span>`:`At least <b>${fk(1/k)}</b> people must benefit for every unnecessary intervention: the harm of intervening outweighs the benefit.`;
- $('t_f').innerHTML=`p<sub>t</sub> = ${fr('harm','harm + benefit')} = ${fr('1',`1 + ${fk(k)}`)} = <span class="res">${fpt(pt)}</span>`;
+ $('t_e2').innerHTML=k>=0.995?`<b>Numbers needed:</b> you would intervene up to <b>${fk(N)}</b> times to reach one person who benefits (1 true positive and ${fk(k)} unnecessary interventions). <span class="src">(Vickers et al., 2016)</span>`
+  :`<b>Numbers needed:</b> at least <b>${fk(1/k)}</b> people must benefit for every unnecessary intervention, because the harm of intervening outweighs the benefit.`;
  $('t_vlo').textContent=f2(T.lo);$('t_vhi').textContent=f2(T.hi);
  for(const b of $('t_pre').children)b.setAttribute('aria-pressed',+b.dataset.lo===T.lo&&+b.dataset.hi===T.hi);
  $('t_pdesc').textContent=PDESC[(+T.lo)+'-'+(+T.hi)]||'Pick an example to set its range.';
@@ -749,7 +733,9 @@ function drawT(){drawPic();
 $('t_k').addEventListener('input',e=>{T.k=Math.exp(+e.target.value);renderT()});
 $('t_lo').addEventListener('input',e=>{T.lo=+e.target.value;if(T.lo>=T.hi){T.hi=Math.min(0.99,Math.round((T.lo+0.01)*100)/100);$('t_hi').value=T.hi}renderT()});
 $('t_hi').addEventListener('input',e=>{T.hi=+e.target.value;if(T.hi<=T.lo){T.lo=Math.max(0.01,Math.round((T.hi-0.01)*100)/100);$('t_lo').value=T.lo}renderT()});
-for(const b of $('t_pre').children)b.addEventListener('click',()=>{T.lo=+b.dataset.lo;T.hi=+b.dataset.hi;$('t_lo').value=T.lo;$('t_hi').value=T.hi;renderT()});
+// an example sets its range and moves "Find your threshold" to the lower end of that range
+for(const b of $('t_pre').children)b.addEventListener('click',()=>{T.lo=+b.dataset.lo;T.hi=+b.dataset.hi;$('t_lo').value=T.lo;$('t_hi').value=T.hi;
+ T.k=(1-T.lo)/T.lo;$('t_k').value=Math.log(T.k);renderT()});
 
 // ---------- threshold dragging ----------
 const VIEW={a:{S:A,inp:'a_pt',r:renderA},b:{S:B,inp:'b_pt',r:()=>{textB();drawB()}},c:{S:C,inp:'c_pt',r:()=>{$('c_vpt').textContent=f2(C.pt);drawC()}}};
