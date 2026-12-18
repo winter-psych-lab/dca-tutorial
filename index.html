@@ -82,6 +82,11 @@ input:focus-visible,button:focus-visible{outline:3px solid var(--model);outline-
 .row.nolab{grid-template-columns:minmax(0,1fr) 3.4em}
 .hcell.off .row{visibility:hidden}
 .colstack{display:flex;flex-direction:column;gap:18px}
+sup.cite{font-size:.68em;line-height:0;margin-left:1px}sup.cite a{color:var(--mute);text-decoration:none;padding:0 1px;border-radius:3px}
+sup.cite a:hover,sup.cite a:focus-visible{color:var(--ink);text-decoration:underline}
+.refs{margin:0;padding-left:1.8em;display:grid;gap:6px}.refs li{padding:2px 4px;border-radius:6px;transition:background .6s}.refs li.flash{background:var(--infobg)}
+#foot:empty{display:none}
+.refh{font-size:14px;margin:14px 0 6px}
 .plist{margin:6px 0 0;padding-left:18px;display:grid;gap:4px}
 .sub{margin:-4px 0 10px;font-size:14px;color:var(--mute)}
 .qi{font:inherit;font-size:12px;font-weight:700;width:22px;height:22px;margin-left:6px;padding:0;border-radius:50%;border:1.5px solid var(--mute);background:transparent;color:var(--mute);cursor:pointer;vertical-align:1px;position:relative}
@@ -143,13 +148,11 @@ table.nbt{width:100%;border-collapse:collapse;font-size:15px}
 .piccap i.o-fp{border:1.8px solid var(--no)}
 .piccap i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
 .ptline{margin:12px 0 0;font-size:17px}.ptline b{font-size:26px;color:var(--thr);font-variant-numeric:tabular-nums;margin-left:6px}
-details.why{margin-top:12px;border-top:1px solid var(--line);padding-top:4px}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px}
 details summary::-webkit-details-marker{display:none}
 details summary::before{content:"+";flex:none;width:20px;height:20px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
 details[open] summary::before{content:"−"}
 details p{margin:4px 0 10px 28px;font-size:15px}
-.kp details{border-bottom:1px solid var(--line)}.kp details:last-child{border-bottom:0}
 .rangebar{display:grid;gap:18px}
 @media(min-width:960px){.rangebar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
 .rv{margin:8px 0 0;font-size:14px;color:var(--mute)}.rv b{color:var(--ink)}
@@ -162,7 +165,7 @@ ul.pl,ol.pl{margin:0;padding-left:20px;display:grid;gap:10px}ul.pl li,ol.pl li{p
 a.inl{color:var(--model)}
 footer{padding:0 max(5vw,16px) 28px;max-width:1240px;margin:0 auto;font-size:13px;color:var(--mute)}
 footer p{margin:4px 0}footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
-footer details p{margin:0 0 8px;overflow-wrap:anywhere}
+footer details p,footer details li{margin:0 0 8px;overflow-wrap:anywhere;font-size:13px}
 @media(max-width:959px){
  .controls{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);
   padding:6px max(5vw,16px) calc(8px + env(safe-area-inset-bottom));border-radius:0;box-shadow:0 -6px 18px rgb(0 0 0/.08)}
@@ -188,8 +191,19 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
  .side{display:contents}
  .sticky{grid-column:1}.s2{grid-column:2}.s3{grid-column:3}
  #v-threshold .rangebar{grid-column:3;grid-template-columns:minmax(0,1fr)}
+ #v-threshold>.card{align-self:stretch;display:flex;flex-direction:column}
+ #v-threshold>.card .dcaf{flex:1 1 auto;height:auto;min-height:380px}
+ /* part 4: decision curves and calibration side by side, net benefit underneath, model controls on the right */
+ #v-calibration .colstack,#v-calibration .side,#v-calibration .s2{display:contents}
+ #v-calibration .c-dca{grid-column:1;grid-row:3;align-self:stretch;display:flex;flex-direction:column}
+ #v-calibration .c-dca .plots{flex:1 1 auto;display:flex;flex-direction:column}#v-calibration .c-dca .dcaf{flex:1 1 auto;height:auto;min-height:380px}
+ #v-calibration .s2>.card{grid-column:2;grid-row:3;align-self:stretch}
+ #v-calibration .c-nb{grid-column:1/3;grid-row:4;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px;align-items:start}
+ #v-calibration .c-nb>h2{grid-column:1/-1}#v-calibration .c-nb>.res{margin:0}
+ #v-calibration .s3{grid-column:3;grid-row:3/5;align-self:start}
  #v-discrimination .sq{max-width:360px}
- #v-discrimination .sticky{align-self:stretch}#v-discrimination .sticky>.cap{margin-top:auto}#v-discrimination .sticky{display:flex;flex-direction:column}
+ #v-discrimination .sticky{align-self:stretch}
+ #v-discrimination .sticky .plots{flex:1 1 auto;display:flex;flex-direction:column}#v-discrimination .sticky .dcaf{flex:1 1 auto;height:auto;min-height:380px}#v-discrimination .sticky{display:flex;flex-direction:column}
  #v-single{grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr) minmax(0,1fr)}
  .s2,.s3{display:flex;flex-direction:column;gap:18px;align-self:stretch}
  #v-discrimination .s2>.card:last-child{flex:1 1 auto;display:flex;flex-direction:column}
@@ -209,7 +223,7 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
 <header>
  <button class="themebtn" id="themebtn" type="button" aria-label="Switch to dark mode"></button>
  <h1>Decision Curve Analysis Tutorial</h1>
- <p>Decision Curve Analysis (DCA) is a method for estimating and evaluating a model's clinical utility by quantifying clinical consequences in terms of benefits and harms and thereby estimating the net benefit (NB) of a model. The evaluation of the potential clinical utility of a model is an essential addition to the evaluation of the model's statistical predictive performance, as the latter does not account for the clinical consequences and therefore is not sufficiently informative when deciding whether to use the respective model in clinical practice. Net benefit weighs the true positives a model finds against the false positives it causes, at the exchange rate set by your decision threshold. The decision threshold is highly dependent on the clinical context and the respective weight you assign to the treatment of a false positive.</p>
+ <p>Decision Curve Analysis (DCA) is a method for estimating and evaluating a model's clinical utility by quantifying clinical consequences in terms of benefits and harms and thereby estimating the net benefit (NB) of a model<sup class="cite"><a href="#ref-1" aria-label="Reference 1">1</a>,<a href="#ref-2" aria-label="Reference 2">2</a></sup>. Net benefit weighs the true positives a model finds against the false positives it causes, at the exchange rate set by your decision threshold. The decision threshold is highly dependent on the clinical context and the respective weight you assign to the treatment of a false positive<sup class="cite"><a href="#ref-1" aria-label="Reference 1">1</a>,<a href="#ref-2" aria-label="Reference 2">2</a></sup>. The evaluation of the potential clinical utility of a model is an essential addition to the evaluation of the model's statistical predictive performance, as the latter does not account for the clinical consequences and therefore is not sufficiently informative when deciding whether to use the respective model in clinical practice<sup class="cite"><a href="#ref-2" aria-label="Reference 2">2</a></sup>.</p>
  <p class="by">Sarah E.-M. Wellms &amp; Nils R. Winter</p>
  <nav aria-label="Parts"><a href="#threshold"><span class="n">1 · </span>Threshold</a><a href="#single"><span class="n">2 · </span>Single<span class="n"> model</span></a><a href="#discrimination"><span class="n">3 · </span>Discrimination</a><a href="#calibration"><span class="n">4 · </span>Calibration</a></nav>
 </header>
@@ -218,7 +232,7 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
 <main class="layout view hide" id="v-threshold">
  <div class="full">
   <h2>The threshold probability p<sub>t</sub></h2>
-  <p class="intro">The threshold is the one input to a decision curve that does not come from the data: the minimum predicted risk at which you would intervene <span class="src">(Vickers et al., 2019)</span>. It is a clinical value judgement about benefits and harms.</p>
+  <p class="intro">The threshold is the one input to a decision curve that does not come from the data: the minimum predicted risk at which you would intervene<sup class="cite"><a href="#ref-3" aria-label="Reference 3">3</a></sup>. It is a clinical value judgement about benefits and harms. Because clinicians and patients weigh benefits and harms differently, you define a <b>reasonable threshold range</b> rather than a single value<sup class="cite"><a href="#ref-4" aria-label="Reference 4">4</a></sup>. Two rules follow from this. First, <b>set the range before you look at the decision curves</b>, based on clinical considerations: which intervention follows a positive prediction, what it gains for those who need it and what it costs those who do not<sup class="cite"><a href="#ref-3" aria-label="Reference 3">3</a></sup>. Second, <b>interpret the net benefit only within this range</b>: a model that wins only outside it, or only in a narrow part of it, has not shown clinical utility<sup class="cite"><a href="#ref-3" aria-label="Reference 3">3</a>,<a href="#ref-5" aria-label="Reference 5">5</a></sup>.</p>
  </div>
  <section class="card" aria-label="Find your threshold">
   <h2>Find your threshold</h2>
@@ -228,10 +242,7 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
   <p class="piccap" id="t_cap"></p>
   <p class="ptline">Threshold <b id="t_pt"></b></p>
   <ul class="eq"><li id="t_e1"></li><li id="t_e2"></li></ul>
-  <details class="why"><summary><span>Why p<sub>t</sub> = harm / (harm + benefit)?</span></summary>
-   <div class="f" id="t_f"></div>
-   <p>You intervene when p × benefit ≥ (1 − p) × harm. At p = p<sub>t</sub> both sides are equal <span class="src">(Wynants et al., 2019)</span>. The odds p<sub>t</sub> / (1 − p<sub>t</sub>) are the exchange rate net benefit uses to weigh false against true positives <span class="src">(Vickers et al., 2016)</span>.</p>
-  </details>
+  <p class="note info">The odds p<sub>t</sub> / (1 − p<sub>t</sub>) are the exchange rate net benefit uses to weigh false against true positives<sup class="cite"><a href="#ref-4" aria-label="Reference 4">4</a></sup>.</p>
  </section>
  <section class="card" aria-label="Your range on the decision curve">
   <h2>Your range on the decision curve</h2>
@@ -243,7 +254,7 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
  </section>
  <div class="full rangebar">
   <section class="card controls" aria-label="Threshold range"><h2>Reasonable range</h2>
-   <p class="cap" style="margin:-6px 0 4px">Optional here: you can switch the range on and adjust it later in the settings bar of each part.</p>
+   <p class="cap" style="margin:-6px 0 4px">The range you set here is used throughout the tutorial. In the other parts, switch on “Range” in the settings bar to show it on the decision curves; you can also adjust it there.</p>
    <div class="row"><label for="t_lo">From p<sub>t</sub></label><input class="thr" type="range" id="t_lo" min="0.01" max="0.98" step="0.01" value="0.05"><output id="t_vlo"></output></div>
    <div class="row"><label for="t_hi">To p<sub>t</sub></label><input class="thr" type="range" id="t_hi" min="0.02" max="0.99" step="0.01" value="0.20"><output id="t_vhi"></output></div>
   </section>
@@ -252,23 +263,9 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
     <button data-lo="0.05" data-hi="0.20">Closer monitoring</button><button data-lo="0.15" data-hi="0.40">Add-on medication</button><button data-lo="0.40" data-hi="0.70">Burdensome intervention</button>
    </div>
    <p class="cap" id="t_pdesc"></p>
+   <p class="note info">For illustration only: these example ranges were chosen for teaching and make no claim to be clinically correct.</p>
   </section>
  </div>
- <section class="card full" aria-label="Key points"><h2>Key points</h2>
-  <div class="kp">
-   <details><summary><b>Set the range from the clinical consequences, before looking at the curves.</b></summary>
-    <p>Ask which intervention follows a positive prediction, what it gains for those who need it and what it costs those who do not <span class="src">(Vickers et al., 2019)</span>. Below the lower bound hardly anyone would intervene, above the upper bound hardly anyone would decline <span class="src">(Vickers et al., 2016)</span>. Then check the net benefit across the range; picking the threshold where the model looks best reverses this logic <span class="src">(Vickers et al., 2019)</span>.</p></details>
-   <details><summary><b>Use a range, not a single value.</b></summary>
-    <p>Clinicians and patients weigh harms differently; you only need a sense of which thresholds make sense <span class="src">(Vickers et al., 2016)</span>. If a model wins across the whole range, it can be used without knowing each patient's own threshold <span class="src">(Vickers et al., 2019)</span>. If no one can name sensible thresholds, predicted risks cannot guide a decision <span class="src">(Vickers et al., 2016)</span>.</p></details>
-   <details><summary><b>Read the curve only inside that range.</b></summary>
-    <p>More than half of 50 reviewed DCA studies did not choose an appropriate range, and some claimed a useful model that won only over a narrow, possibly irrelevant part of it <span class="src">(Capogrosso &amp; Vickers, 2019)</span>. If the best strategy changes within the range, the benefit is unproven or limited to some preferences <span class="src">(Vickers et al., 2019)</span>.</p></details>
-   <details><summary><b>Never derive the threshold from the data.</b></summary>
-    <p>Criteria such as the Youden index assume that harms and benefits are equal, and data-driven optimal thresholds vary from sample to sample. The threshold is not part of the model: it depends on the setting and can change over time <span class="src">(Wynants et al., 2019)</span>.</p></details>
-   <details><summary><b>Thresholds need calibrated predictions.</b></summary>
-    <p>A predicted risk of 20% has to mean 20%, otherwise the threshold loses its meaning <span class="src">(Wynants et al., 2019)</span>. See <a class="inl" href="#calibration">Calibration</a>.</p></details>
-  </div>
-  <p class="cap">The example ranges above are chosen for teaching, not taken from the literature.</p>
- </section>
 </main>
 
 <!-- ========== PART 1 ========== -->
@@ -283,7 +280,7 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
    <output id="a_vr"></output></div>
   <div class="hcell off"><label class="sw"><input type="checkbox" id="a_hon">Test harm</label>
    <div class="row nolab"><input type="range" id="a_h" min="0" max="0.1" step="0.005" value="0.02" disabled aria-label="Test harm"><output id="a_vh"></output></div></div>
-  <p class="cap hide" id="a_hcap">Test harm is the burden of collecting the model's data, in units of true positives. 0.02 means you would test at most 50 people to find one true positive, if the model were perfect <span class="src">(Vickers et al., 2019; Vickers &amp; Elkin, 2006)</span>.</p>
+  <p class="cap hide" id="a_hcap">Test harm is the burden of collecting the model's data, in units of true positives. 0.02 means you would test at most 50 people to find one true positive, if the model were perfect<sup class="cite"><a href="#ref-3" aria-label="Reference 3">3</a>,<a href="#ref-1" aria-label="Reference 1">1</a></sup>.</p>
  </section>
  <section class="card sticky" aria-label="Decision curve and risk distribution">
   <h2>Decision curve</h2>
@@ -323,7 +320,7 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
 <main class="layout view hide" id="v-discrimination">
  <div class="full">
   <h2>Model comparison: discrimination</h2>
-  <p class="intro">Measures of discrimination such as the area under the curve (AUC) of the receiver operating characteristic (ROC) curve tell you how well your model ranks individuals with the event higher than individuals without the event. That is especially important when resources are limited and only those who could benefit most from them, such as high-risk individuals (vs. low-risk individuals), should be allocated the resource <span class="src">(Steyerberg et al., 2010)</span>. As this is a highly relevant quality in various clinical scenarios, a model's discrimination performance is taken into account in DCA <span class="src">(Vickers et al., 2019)</span>, as illustrated below. Furthermore, we demonstrate across our different scenarios that good discrimination is important, but not sufficient, for its clinical utility.</p>
+  <p class="intro">Measures of discrimination such as the area under the curve (AUC) of the receiver operating characteristic (ROC) curve tell you how well your model ranks individuals with the event higher than individuals without the event<sup class="cite"><a href="#ref-6" aria-label="Reference 6">6</a></sup>. That is especially important when resources are limited and only those who could benefit most from them, such as high-risk individuals (vs. low-risk individuals), should be allocated the resource<sup class="cite"><a href="#ref-7" aria-label="Reference 7">7</a></sup>. As this is a highly relevant quality in various clinical scenarios, a model's discrimination performance is taken into account in DCA<sup class="cite"><a href="#ref-3" aria-label="Reference 3">3</a></sup>, as illustrated below. Furthermore, we demonstrate across our different scenarios that good discrimination is important, but not sufficient, for its clinical utility.</p>
   <div class="pills" id="b_pills" role="group" aria-label="Scenario" style="margin-top:14px">
    <button data-m="free">Free analysis</button><button data-m="1a">1a · Same AUC, different NB</button><button data-m="1b">1b · Higher AUC, lower NB</button><button data-m="2">2 · Test harm</button>
   </div>
@@ -377,11 +374,11 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
 <main class="layout view hide" id="v-calibration">
  <div class="full">
   <h2>Model comparison: calibration</h2>
-  <p class="intro">Calibration measures tell you whether predicted risks match observed risks: of 100 people given a risk of x%, about x should have the event <span class="src">(Van Calster &amp; Vickers, 2015)</span>. This is particularly important whenever you inform patients about their prognosis <span class="src">(Steyerberg et al., 2010)</span>. As this, too, is a highly relevant quality of a model in different clinical scenarios, DCA takes a model's calibration into account as well <span class="src">(Vickers et al., 2019)</span>, as you can see below. The three models below share the same data and the same ranking (AUC 0.80); they differ only in their level of (mis)calibration. Note that this is just an example for a specific form of miscalibration and that there are other forms of miscalibration <span class="src">(Van Calster &amp; Vickers, 2015)</span> not considered here.</p>
+  <p class="intro">Calibration measures tell you whether predicted risks match observed risks: of 100 people given a risk of x%, about x should have the event<sup class="cite"><a href="#ref-8" aria-label="Reference 8">8</a>,<a href="#ref-9" aria-label="Reference 9">9</a></sup>. This is particularly important whenever you inform patients about their prognosis<sup class="cite"><a href="#ref-7" aria-label="Reference 7">7</a></sup>. As this, too, is a highly relevant quality of a model in different clinical scenarios, DCA takes a model's calibration into account as well<sup class="cite"><a href="#ref-3" aria-label="Reference 3">3</a></sup>, as you can see below. The three models below share the same data and the same ranking (AUC 0.80); they differ only in their level of (mis)calibration. Note that this is just an example for a specific form of miscalibration and that there are other forms of miscalibration<sup class="cite"><a href="#ref-8" aria-label="Reference 8">8</a></sup> not considered here.</p>
  </div>
  <section class="card controls ctlbar full plain" aria-label="Settings">
   <div class="row"><label for="c_prev">Prevalence π</label><input type="range" id="c_prev" min="0.05" max="0.95" step="0.01" value="0.33"><output id="c_vprev"></output></div>
-  <div class="row"><label for="c_pt">Threshold p<sub>t</sub></label><input class="thr" type="range" id="c_pt" min="0.01" max="0.99" step="0.01" value="0.33"><output id="c_vpt"></output></div>
+  <div class="row"><label for="c_pt">Threshold p<sub>t</sub></label><input class="thr" type="range" id="c_pt" min="0.01" max="0.99" step="0.01" value="0.60"><output id="c_vpt"></output></div>
   <div class="rcell"><label class="sw"><input type="checkbox" id="c_ron">Range</label>
    <div class="dual" id="c_dual"><div class="dtrack"><div class="dfill" id="c_rfill"></div></div>
     <input type="range" id="c_lo" min="0.01" max="0.99" step="0.01" value="0.05" aria-label="Reasonable range: from">
@@ -389,7 +386,7 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
    <output id="c_vr"></output></div>
  </section>
  <div class="sticky colstack">
- <section class="card" aria-label="Decision curves of three models">
+ <section class="card c-dca" aria-label="Decision curves of three models">
   <h2>Decision curves</h2>
   <div class="legend"><span><i style="border-color:var(--c1)"></i>Model 1</span><span><i style="border-color:var(--c2)"></i>Model 2</span><span><i style="border-color:var(--c3)"></i>Model 3</span><span><i style="border-color:var(--ink);border-top-style:dashed"></i>Treat all</span><span id="c_bandk" class="hide"><i class="band"></i>Reasonable range</span></div>
   <p class="ylab">Net benefit</p>
@@ -412,27 +409,35 @@ footer details p{margin:0 0 8px;overflow-wrap:anywhere}
   </div>
  </div>
  <div class="full resrow">
-  <p class="note ins">Miscalibration almost always lowers net benefit. How much depends on the kind and degree of miscalibration and on the threshold (Van Calster &amp; Vickers, 2015). At some thresholds a miscalibrated model even falls below treat all or treat none: using it would be <b>harmful</b>.</p>
+  <p class="note ins">Miscalibration almost always lowers net benefit. How much depends on the kind and degree of miscalibration and on the threshold: near the prevalence it matters little, further away it matters more<sup class="cite"><a href="#ref-8" aria-label="Reference 8">8</a></sup>. At some thresholds a miscalibrated model even falls below treat all or treat none: using it would be <b>harmful</b>.</p>
  </div>
 </main>
 
 <footer>
  <p id="foot"></p>
- <details><summary>References</summary>
-  <p>Capogrosso, P., &amp; Vickers, A. J. (2019). A systematic review of the literature demonstrates some errors in the use of decision curve analysis but generally correct interpretation of findings. Med Decis Making, 39(5), 493–498. https://doi.org/10.1177/0272989X19832881</p>
-  <p>Baker, S. G., Van Calster, B., &amp; Steyerberg, E. W. (2012). Evaluating a new marker for risk prediction using the test tradeoff: An update. Int J Biostat, 8(1), 1–37. https://doi.org/10.1515/1557-4679.1395</p>
+ <details id="refs"><summary>References and further reading</summary>
+  <h3 class="refh">References</h3>
+  <ol class="refs">
+   <li id="ref-1">Vickers, A. J., &amp; Elkin, E. B. (2006). Decision curve analysis: A novel method for evaluating prediction models. Med Decis Making, 26(6), 565–574. https://doi.org/10.1177/0272989X06295361</li>
+   <li id="ref-2">Vickers, A. J., &amp; Holland, F. (2021). Decision curve analysis to evaluate the clinical benefit of prediction models. Spine J, 21(10), 1643–1648. https://doi.org/10.1016/j.spinee.2021.02.024</li>
+   <li id="ref-3">Vickers, A. J., Van Calster, B., &amp; Steyerberg, E. W. (2019). A simple, step-by-step guide to interpreting decision curve analysis. Diagn Progn Res, 3(1), 18. https://doi.org/10.1186/s41512-019-0064-7</li>
+   <li id="ref-4">Vickers, A. J., Van Calster, B., &amp; Steyerberg, E. W. (2016). Net benefit approaches to the evaluation of prediction models, molecular markers, and diagnostic tests. BMJ, 352, i6. https://doi.org/10.1136/bmj.i6</li>
+   <li id="ref-5">Capogrosso, P., &amp; Vickers, A. J. (2019). A systematic review of the literature demonstrates some errors in the use of decision curve analysis but generally correct interpretation of findings. Med Decis Making, 39(5), 493–498. https://doi.org/10.1177/0272989X19832881</li>
+   <li id="ref-6">Erickson, B. J., &amp; Kitamura, F. (2021). Magician’s Corner: 9. Performance metrics for machine learning models. Radiology: Artificial Intelligence, 3(3), e200126. https://doi.org/10.1148/ryai.2021200126</li>
+   <li id="ref-7">Steyerberg, E. W., Vickers, A. J., Cook, N. R., et al. (2010). Assessing the performance of prediction models: A framework for some traditional and novel measures. Epidemiology, 21(1), 128–138. https://doi.org/10.1097/EDE.0b013e3181c30fb2</li>
+   <li id="ref-8">Van Calster, B., &amp; Vickers, A. J. (2015). Calibration of risk prediction models: Impact on decision-analytic performance. Med Decis Making, 35(2), 162–169. https://doi.org/10.1177/0272989X14547233</li>
+   <li id="ref-9">Cabot, J. H., &amp; Ross, E. G. (2023). Evaluating prediction model performance. Surgery, 174(3), 723–726. https://doi.org/10.1016/j.surg.2023.05.023</li>
+  </ol>
+  <h3 class="refh">Further reading</h3>
+  <p class="cap">Not cited directly, but these works informed the tutorial.</p>
   <p>Baker, S. G., Cook, N. R., Vickers, A., &amp; Kramer, B. S. (2009). Using relative utility curves to evaluate risk prediction. J R Stat Soc A, 172(4), 729–748. https://doi.org/10.1111/j.1467-985X.2009.00592.x</p>
-  <p>Steyerberg, E. W., Vickers, A. J., Cook, N. R., et al. (2010). Assessing the performance of prediction models: A framework for traditional and novel measures. Epidemiology, 21(1), 128–138. https://doi.org/10.1097/EDE.0b013e3181c30fb2</p>
+  <p>Baker, S. G., Van Calster, B., &amp; Steyerberg, E. W. (2012). Evaluating a new marker for risk prediction using the test tradeoff: An update. Int J Biostat, 8(1), 1–37. https://doi.org/10.1515/1557-4679.1395</p>
   <p>Van Calster, B., Collins, G. S., Vickers, A. J., et al. (2025). Evaluation of performance measures in predictive artificial intelligence models to support medical decisions: Overview and guidance. Lancet Digit Health, 7(12), 100916. https://doi.org/10.1016/j.landig.2025.100916</p>
-  <p>Van Calster, B., &amp; Vickers, A. J. (2015). Calibration of risk prediction models: Impact on decision-analytic performance. Med Decis Making, 35(2), 162–169. https://doi.org/10.1177/0272989X14547233</p>
   <p>Van Calster, B., Wynants, L., Verbeek, J. F. M., et al. (2018). Reporting and interpreting decision curve analysis: A guide for investigators. Eur Urol, 74(6), 796–804. https://doi.org/10.1016/j.eururo.2018.08.038</p>
   <p>Vickers, A. J., Cronin, A. M., Elkin, E. B., &amp; Gonen, M. (2008). Extensions to decision curve analysis. BMC Med Inform Decis Mak, 8, 53. https://doi.org/10.1186/1472-6947-8-53</p>
-  <p>Vickers, A. J., &amp; Elkin, E. B. (2006). Decision curve analysis: A novel method for evaluating prediction models. Med Decis Making, 26(6), 565–574. https://doi.org/10.1177/0272989X06295361</p>
-  <p>Vickers, A. J., &amp; Holland, F. (2021). Decision curve analysis to evaluate the clinical benefit of prediction models. Spine J, 21(10), 1643–1648. https://doi.org/10.1016/j.spinee.2021.02.024</p>
-  <p>Vickers, A. J., Van Calster, B., &amp; Steyerberg, E. W. (2016). Net benefit approaches to the evaluation of prediction models, molecular markers, and diagnostic tests. BMJ, 352, i6. https://doi.org/10.1136/bmj.i6</p>
   <p>Wynants, L., van Smeden, M., McLernon, D. J., Timmerman, D., Steyerberg, E. W., &amp; Van Calster, B. (2019). Three myths about risk thresholds for prediction models. BMC Med, 17, 192. https://doi.org/10.1186/s12916-019-1425-3</p>
-  <p>Vickers, A. J., Van Calster, B., &amp; Steyerberg, E. W. (2019). A simple, step-by-step guide to interpreting decision curve analysis. Diagn Progn Res, 3(1), 18. https://doi.org/10.1186/s41512-019-0064-7</p>
  </details>
+ <p class="cap">This tutorial builds on the interactive Streamlit app <a class="inl" href="https://github.com/winter-psych-lab/streamlit-decision-curve-analysis-demo">streamlit-decision-curve-analysis-demo</a> (Winter Psych Lab).</p>
 </footer>
 
 <script>
@@ -478,7 +483,13 @@ function simulate(auc,prev,v,seed){
   const det=h0*h2-h1*h1,d0=(h2*g0-h1*g1)/det,d1=(h0*g1-h1*g0)/det;b0+=d0;b1+=d1;if(Math.abs(d0)+Math.abs(d1)<1e-10)break}
  const p=new Float64Array(N);for(let i=0;i<N;i++)p[i]=sig(b0+b1*x[i]);
  const out={y,p,np};if(SC.size>60)SC.clear();SC.set(key,out);return out}
-function recal(m,f){const p=new Float64Array(N);for(let i=0;i<N;i++){const q=Math.min(0.999,Math.max(0.001,m.p[i]));p[i]=sig(logit(q)/f)}return{y:m.y,p,np:m.np}}
+// divide the log-odds by the slope factor f, then shift them so the mean prediction equals the prevalence:
+// the three models then differ only in their calibration slope, not in their average risk
+function recal(m,f,prev){const L=new Float64Array(N),p=new Float64Array(N);
+ for(let i=0;i<N;i++)L[i]=logit(Math.min(0.999,Math.max(0.001,m.p[i])))/f;
+ const mean=c=>{let s=0;for(let i=0;i<N;i++)s+=sig(c+L[i]);return s/N};
+ let lo=-20,hi=20;for(let k=0;k<50;k++){const c=(lo+hi)/2;if(mean(c)<prev)lo=c;else hi=c}
+ const c=(lo+hi)/2;for(let i=0;i<N;i++)p[i]=sig(c+L[i]);return{y:m.y,p,np:m.np}}
 function order(m){if(m.ord)return m.ord;const o=Array.from({length:N},(_,i)=>i);o.sort((a,b)=>m.p[a]-m.p[b]);return m.ord=o}
 function nbCurve(m,prev,h){const o=order(m),nn=N-m.np;let j=0,pb=0,nb=0;const ys=[];
  for(const pt of G){while(j<N&&m.p[o[j]]<pt){if(m.y[o[j]])pb++;else nb++;j++}
@@ -599,11 +610,11 @@ const STORY={free:'',
  '2':'We want to avoid missing true positives, e.g. because of severe clinical consequences. Thus, the decision threshold is set relatively low (7% to 12%). Model 1 is more complex and requires hard-to-obtain data, but has a higher AUC than model 2, which uses easy-access data. The classification profile is fixed at 1.0 for both models here, giving symmetric ROC curves.'};
 const INFO={'1a':'Both ROC curves enclose the same area, but their shapes differ: the two models differ in <i>how</i> they predict, i.e. in their classification profile.',
  '1b':'The models differ both in the shape of their ROC curves (their classification profiles, as in scenario 1a) and in the area under them (0.80 vs. 0.70).',
- '2':'Accounting for the test harm of model 1: we would subject at most about 30 people to its data collection to find one true positive, if the model were perfect <span class="src">(Vickers et al., 2019)</span>. The reciprocal of 30 is about 0.03.'};
+ '2':'Accounting for the test harm of model 1: we would subject at most about 30 people to its data collection to find one true positive, if the model were perfect<sup class="cite"><a href="#ref-3" aria-label="Reference 3">3</a></sup>. The reciprocal of 30 is about 0.03.'};
 const INS={free:'With two models of similar classification profile, <b>the model with the higher AUC has net benefit across a wider range of thresholds.</b>',
  '1a':'Both models have the <b>same AUC</b>, but different classification profiles. Model 1 acts as an all-rounder and has higher net benefit at <b>lower thresholds</b>. Model 2 acts as a specialist and keeps higher net benefit at <b>higher thresholds</b>, because it identifies a high-risk subgroup with more certainty. <b>Depending on the clinical context, i.e. the threshold range, a model can be beneficial or even harmful.</b>',
  '1b':'<b>Although model 1 discriminates better, it has lower net benefit in the threshold range 0.55 to 0.65.</b> This is because model 1 acts more like a <i>Low-Risk Specialist</i>, while model 2 acts more like an <i>High-Risk Specialist</i>. For this clinical context, <b>model 2 is estimated to have higher clinical utility.</b> <b>Different model qualities can be more or less beneficial or even harmful in different clinical contexts (reflected in the respective selected threshold range).</b>',
- '2':'Once its test harm is counted, model 1 falls <b>below treating everyone across the 7% to 12% range, despite its higher AUC</b>: using it would be clinically harmful. Model 2 is the best strategy across this range, although only slightly better than treating everyone. <b>At such low thresholds, treating everyone is a strong default that any model has to beat.</b>'};
+ '2':'Once its test harm is counted, model 1 falls <b>below treating everyone across most of the 7% to 12% range, despite its higher AUC</b>: using it would be clinically harmful. Model 2 is the best strategy across this range, although only slightly better than treating everyone. <b>At such low thresholds, treating everyone is a strong default that any model has to beat.</b>'};
 const B={mode:'free',...PRE.free,ron:false,band:[0.05,0.20]};
 const PROF=`Adjusts the <b>model's classification profile</b> (illustrating how it distributes risk predictions).<ul class="plist">
  <li><b>1.0</b> = <i>The Balanced All-Rounder</i>. The model performs more consistently across the risk spectrum.</li>
@@ -643,6 +654,11 @@ function textB(){const o={b_pt:B.pt,b_prev:B.prev,b_a1:B.a1,b_a2:B.a2,b_v1:B.v1,
 function renderB(){textB();computeB();drawB()}
 function setMode(md){Object.assign(B,{mode:md},PRE[md],{ron:!!SBAND[md],band:(SBAND[md]||[T.lo,T.hi]).slice()});uiB();renderB()}
 for(const b of $('b_pills').children)b.addEventListener('click',()=>setMode(b.dataset.m));
+// a superscript opens the reference list and scrolls to its entry, without touching the page's #route
+document.addEventListener('click',e=>{const a=e.target.closest('sup.cite a');if(!a)return;e.preventDefault();
+ const li=document.querySelector(a.getAttribute('href'));if(!li)return;$('refs').open=true;
+ li.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+ li.classList.add('flash');setTimeout(()=>li.classList.remove('flash'),1800)});
 function syncT(){$('t_lo').value=T.lo;$('t_hi').value=T.hi;renderT()}
 dualWire('a',()=>[T.lo,T.hi],(lo,hi)=>{T.lo=lo;T.hi=hi;syncT();drawA()},on=>{A.ron=on;drawA()});
 dualWire('b',()=>ownBand()?B.band:[T.lo,T.hi],(lo,hi)=>{if(ownBand())B.band=[lo,hi];else{T.lo=lo;T.hi=hi;syncT()}textB();drawB()},on=>{B.ron=on;textB();drawB()});
@@ -652,16 +668,16 @@ for(const q of document.querySelectorAll('#v-discrimination .qi'))q.addEventList
  q.setAttribute('aria-expanded',o);$(q.getAttribute('aria-controls')).classList.toggle('hide',!o)});
 for(const k of[1,2])$('b_hon'+k).addEventListener('change',e=>{B['h'+k+'on']=e.target.checked;renderB()});
 
-// ---------- PART 3: calibration (logits divided by the slope factor) ----------
-const C={prev:.33,pt:.33,f:[0.4,1.0,2.0],ron:false};
+// ---------- PART 3: calibration (log-odds divided by the slope factor, mean prediction kept at the prevalence) ----------
+const C={prev:.33,pt:.60,f:[0.4,1.0,2.0],ron:false};
 $('c_mods').innerHTML=[1,2,3].map(k=>`<div style="${k>1?'margin-top:14px;padding-top:12px;border-top:1px solid var(--line)':''}"><h3 class="mh" style="color:var(--c${k})"><span class="sw-dot" style="background:var(--c${k})"></span>Model ${k}</h3>
  ${slider('c_f'+k,'Cal. slope',0.1,3,0.1,C.f[k-1])}<p class="note info" id="c_d${k}"></p></div>`).join('')+
- `<p class="cap" style="margin-top:14px">The calibration slope equals the factor by which the model's true log-odds are divided. Because predictions are rescaled around 50%, the average prediction also drifts away from the prevalence when π ≠ 0.5.</p>`;
+ `<p class="cap" style="margin-top:14px">The calibration slope equals the factor by which the model's true log-odds are divided. The predictions are then shifted so that their average equals the prevalence, so the three models differ only in their slope.</p>`;
 const desc=f=>f<0.95?'<b>Overconfident.</b> Predictions are more extreme (closer to 0 and 1) than the observed risks, so the calibration curve is flatter than the diagonal.'
- :f>1.05?'<b>Underconfident.</b> Predictions are pulled towards 0.5, less extreme than the observed risks, so the calibration curve is steeper than the diagonal.'
+ :f>1.05?'<b>Underconfident.</b> Predictions are pulled towards the average risk, less extreme than the observed risks, so the calibration curve is steeper than the diagonal.'
  :'<b>Well calibrated.</b> The curve lies close to the diagonal.';
 let CR=null;
-function computeC(){const base=simulate(0.80,C.prev,1,303);CR=C.f.map(f=>{const m=recal(base,f);return{m,ys:nbCurve(m,C.prev,0)}})}
+function computeC(){const base=simulate(0.80,C.prev,1,303);CR=C.f.map(f=>{const m=recal(base,f,C.prev);return{m,ys:nbCurve(m,C.prev,0)}})}
 function calPts(m){const n=new Array(10).fill(0),sp=new Array(10).fill(0),sy=new Array(10).fill(0);
  for(let i=0;i<N;i++){const b=Math.min(9,Math.floor(m.p[i]*10));n[b]++;sp[b]+=m.p[i];sy[b]+=m.y[i]}
  const x=[],y=[];for(let b=0;b<10;b++)if(n[b]){x.push(sp[b]/n[b]);y.push(sy[b]/n[b])}return{x,y}}
@@ -700,13 +716,17 @@ const listN=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 // models: [{n,v:k=>NB}], idxs: thresholds to judge, P: k=>threshold, allF: k=>NB of treat all
 function judge(models,idxs,P,allF,tol,single){if(!idxs.length)return null;
  const H=[],S=[];models.forEach(m=>{const sg=lossSegs(idxs,P,m.v,allF,tol);(sg.length?H:S).push({...m,sg})});
- let best=null,same=true;for(const k of idxs){const vals=[...models.map(m=>m.v(k)),allF(k),0];let bi=0;vals.forEach((x,j)=>{if(x>vals[bi]+1e-9)bi=j});if(best===null)best=bi;else if(bi!==best)same=false}
+ // strategies within the tolerance of the best count as tied; 'top' keeps those that are (co-)best at every threshold
+ let top=null;for(const k of idxs){const vals=[...models.map(m=>m.v(k)),allF(k),0],mx=Math.max(...vals),tb=Math.max(tol,1e-9);
+  const co=new Set(vals.map((x,j)=>x>=mx-tb?j:-1).filter(j=>j>=0));top=top===null?co:new Set([...top].filter(j=>co.has(j)))}
+ const same=top.size>0,tops=[...top],best=tops[0];
  const lo=P(idxs[0]),hi=P(idxs[idxs.length-1]),one=models.length===1,
   where=single?`at this threshold (${f2(lo)})`:`across the whole selected threshold range (${f2(lo)}–${f2(hi)})`,
   harm=m=>single?`${m.n} is estimated to have lower net benefit than the default strategy ${m.sg[0].d} at this threshold and may be clinically harmful here.`
    :`${m.n} falls ${segTxt(m.sg)} and may be clinically harmful there.`;
- if(same&&best<models.length)return{c:H.length?'v-warn':'v-good',t:one?`The model is estimated to have higher net benefit than the default strategies treat all and treat none ${where}.`
-  :`<b>${models[best].n}</b> is estimated to have the highest net benefit ${where}.`+H.map(m=>' '+harm(m)).join('')};
+ if(same&&best<models.length){const tm=tops.filter(j=>j<models.length).map(j=>models[j].n);
+  return{c:H.length?'v-warn':'v-good',t:one?`The model is estimated to have higher net benefit than the default strategies treat all and treat none ${where}.`
+  :(tm.length>1?`<b>${listN(tm)}</b> are estimated to have about the same, highest net benefit ${where}.`:`<b>${tm[0]}</b> is estimated to have the highest net benefit ${where}.`)+H.map(m=>' '+harm(m)).join('')}}
  if(same)return{c:'v-bad',t:`The default strategy <b>${['treat all','treat none'][best-models.length]}</b> is estimated to have the highest net benefit ${where}. Using ${one?'the model':'any of the models'} instead may be clinically harmful.`};
  if(one){const m=H[0]||{sg:[]},n=m.sg.reduce((a,x)=>a+idxs.filter(k=>P(k)>=x.a-1e-9&&P(k)<=x.b+1e-9).length,0);
   return n>=idxs.length?{c:'v-bad',t:`Across the whole selected threshold range (${f2(lo)}–${f2(hi)}), the model is estimated to have lower net benefit than a default strategy and may be clinically harmful.`}
@@ -735,9 +755,9 @@ function renderT(){
  const k=T.k,pt=1/(1+k),N=1+k;
  $('t_vk').textContent=k>=1?fk(k)+'×':'1/'+fk(1/k);
  $('t_pt').textContent='pₜ = '+fpt(pt);
- $('t_e1').innerHTML=`Odds <b>${k>=1?'1 : '+fk(k):fk(1/k)+' : 1'}</b>: one true positive is worth <b>${fk(k)}</b> false positives. <span class="src">(Vickers et al., 2016)</span>`;
- $('t_e2').innerHTML=k>=0.995?`At most <b>${fk(N)}</b> interventions per person who benefits. <span class="src">(Vickers et al., 2016)</span>`:`At least <b>${fk(1/k)}</b> people must benefit for every unnecessary intervention: the harm of intervening outweighs the benefit.`;
- $('t_f').innerHTML=`p<sub>t</sub> = ${fr('harm','harm + benefit')} = ${fr('1',`1 + ${fk(k)}`)} = <span class="res">${fpt(pt)}</span>`;
+ $('t_e1').innerHTML=`Odds <b>${k>=1?'1 : '+fk(k):fk(1/k)+' : 1'}</b>: one true positive is worth <b>${fk(k)}</b> false positives.<sup class="cite"><a href="#ref-4" aria-label="Reference 4">4</a></sup>`;
+ $('t_e2').innerHTML=k>=0.995?`<b>Numbers needed:</b> you would intervene up to <b>${fk(N)}</b> times to reach one person who benefits (1 true positive and ${fk(k)} unnecessary interventions).<sup class="cite"><a href="#ref-4" aria-label="Reference 4">4</a></sup>`
+  :`<b>Numbers needed:</b> for every unnecessary intervention, at least <b>${fk(1/k)}</b> people who benefit must be reached.`;
  $('t_vlo').textContent=f2(T.lo);$('t_vhi').textContent=f2(T.hi);
  for(const b of $('t_pre').children)b.setAttribute('aria-pressed',+b.dataset.lo===T.lo&&+b.dataset.hi===T.hi);
  $('t_pdesc').textContent=PDESC[(+T.lo)+'-'+(+T.hi)]||'Pick an example to set its range.';
@@ -749,7 +769,9 @@ function drawT(){drawPic();
 $('t_k').addEventListener('input',e=>{T.k=Math.exp(+e.target.value);renderT()});
 $('t_lo').addEventListener('input',e=>{T.lo=+e.target.value;if(T.lo>=T.hi){T.hi=Math.min(0.99,Math.round((T.lo+0.01)*100)/100);$('t_hi').value=T.hi}renderT()});
 $('t_hi').addEventListener('input',e=>{T.hi=+e.target.value;if(T.hi<=T.lo){T.lo=Math.max(0.01,Math.round((T.hi-0.01)*100)/100);$('t_lo').value=T.lo}renderT()});
-for(const b of $('t_pre').children)b.addEventListener('click',()=>{T.lo=+b.dataset.lo;T.hi=+b.dataset.hi;$('t_lo').value=T.lo;$('t_hi').value=T.hi;renderT()});
+// an example sets its range and moves "Find your threshold" to the lower end of that range
+for(const b of $('t_pre').children)b.addEventListener('click',()=>{T.lo=+b.dataset.lo;T.hi=+b.dataset.hi;$('t_lo').value=T.lo;$('t_hi').value=T.hi;
+ T.k=(1-T.lo)/T.lo;$('t_k').value=Math.log(T.k);renderT()});
 
 // ---------- threshold dragging ----------
 const VIEW={a:{S:A,inp:'a_pt',r:renderA},b:{S:B,inp:'b_pt',r:()=>{textB();drawB()}},c:{S:C,inp:'c_pt',r:()=>{$('c_vpt').textContent=f2(C.pt);drawC()}}};
@@ -764,7 +786,7 @@ for(const pl of document.querySelectorAll('.plots')){const V=VIEW[pl.dataset.vie
 // ---------- routing, control bar ----------
 const ROUTES={threshold:'v-threshold',single:'v-single',discrimination:'v-discrimination',calibration:'v-calibration'};
 let cur='threshold';
-const FOOT={threshold:'Sources for each statement are given in brackets; full references below.',single:'Part 1 curves are computed exactly from a binormal model with equal variances (AUC fixed at 0.80), so they carry no sampling noise.',
+const FOOT={threshold:'',single:'Part 1 curves are computed exactly from a binormal model with equal variances (AUC fixed at 0.80), so they carry no sampling noise.',
  discrimination:'Part 2 simulates 5,000 people per model (binormal scores, logistic regression); a fixed random seed keeps the curves stable.',
  calibration:'Part 3 simulates 5,000 people (AUC 0.80) and recalibrates the same predictions three ways.'};
 function fitBar(){const c=document.querySelector('#'+ROUTES[cur]+' .controls');document.body.style.paddingBottom=c&&getComputedStyle(c).position==='fixed'?c.offsetHeight+'px':'0'}
