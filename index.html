@@ -167,9 +167,10 @@ footer{padding:0 max(5vw,16px) 28px;max-width:1240px;margin:0 auto;font-size:13p
 footer p{margin:4px 0}footer summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
 footer details p,footer details li{margin:0 0 8px;overflow-wrap:anywhere;font-size:13px}
 @media(max-width:959px){
- .controls{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);
+ /* the range on part 1 stays in the page, under its decision curve */
+ .controls:not(.t-range){position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);
   padding:6px max(5vw,16px) calc(8px + env(safe-area-inset-bottom));border-radius:0;box-shadow:0 -6px 18px rgb(0 0 0/.08)}
- .controls h2{display:none}
+ .controls:not(.t-range) h2{display:none}
  .ctlbar .cap{display:none!important}
  .ctlbar.plain{padding-left:16px;padding-right:16px;row-gap:0}
  header h1{font-size:28px}header p{font-size:15px}
@@ -253,7 +254,7 @@ footer details p,footer details li{margin:0 0 8px;overflow-wrap:anywhere;font-si
   <p class="cap">Only the shaded range counts. Prevalence as set in “Single model”.</p>
  </section>
  <div class="full rangebar">
-  <section class="card controls" aria-label="Threshold range"><h2>Reasonable range</h2>
+  <section class="card controls t-range" aria-label="Threshold range"><h2>Reasonable range</h2>
    <p class="cap" style="margin:-6px 0 4px">The range you set here is used throughout the tutorial. In the other parts, switch on “Range” in the settings bar to show it on the decision curves; you can also adjust it there.</p>
    <div class="row"><label for="t_lo">From p<sub>t</sub></label><input class="thr" type="range" id="t_lo" min="0.01" max="0.98" step="0.01" value="0.05"><output id="t_vlo"></output></div>
    <div class="row"><label for="t_hi">To p<sub>t</sub></label><input class="thr" type="range" id="t_hi" min="0.02" max="0.99" step="0.01" value="0.20"><output id="t_vhi"></output></div>
